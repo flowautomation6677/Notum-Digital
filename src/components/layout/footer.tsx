@@ -31,7 +31,7 @@ export function Footer() {
             </p>
             <div className="flex items-center gap-2 text-xs text-brand-sky/90 font-medium pt-2">
               <ShieldCheck className="w-4 h-4 text-brand-sky" />
-              <span>Em atividade desde 1998 · Mesquita - RJ</span>
+              <span>7 anos de atuação · Mesquita - RJ</span>
             </div>
           </div>
 

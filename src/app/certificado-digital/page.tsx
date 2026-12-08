@@ -166,7 +166,7 @@ export default function CertificadoDigitalPage() {
                     Escritório em Mesquita (RJ) e atendimento em todo o Brasil
                   </span>
                   <span className="text-brand-slate">•</span>
-                  <span>Desde 1998</span>
+                  <span>7 anos de atuação</span>
                   <span className="text-brand-slate">•</span>
                   <span>Atendimento direto, sem call center</span>
                   <span className="text-brand-slate">•</span>
@@ -462,17 +462,17 @@ export default function CertificadoDigitalPage() {
                 <div>
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-brand-sky/20 text-brand-sky text-xs font-bold uppercase tracking-wider mb-2">
                     <Building className="w-4 h-4" />
-                    <span>Solidez e Tradição</span>
+                    <span>Solidez e Experiência</span>
                   </div>
                   <h4 className="font-bold text-xl sm:text-2xl text-white">
-                    Quase 3 décadas de mercado
+                    7 anos de atuação no mercado
                   </h4>
                   <p className="text-xs sm:text-sm text-gray-200 leading-relaxed mt-2">
-                    A Notum está em atividade desde 1998, com escritório físico em Mesquita (RJ) e atendimento online para todo o Brasil. Segurança jurídica comprovada por quem conhece o mercado corporativo.
+                    Com 7 anos de atuação no ramo, escritório físico em Mesquita (RJ) e atendimento online para todo o Brasil, a Notum entrega segurança jurídica comprovada por quem conhece o mercado corporativo.
                   </p>
                 </div>
                 <div className="pt-2 text-xs font-mono text-brand-sky">
-                  CNPJ: 02.765.891/0001-00 · Desde 1998
+                  CNPJ: 02.765.891/0001-00
                 </div>
               </div>
             </div>
@@ -490,7 +490,7 @@ export default function CertificadoDigitalPage() {
           lead="À frente da Notum Digital, Vinicius Carpes conduz uma operação pensada para resolver, sem robôs, sem fila de espera e sem empurrar o seu problema para outro setor."
           paragraphs={[
             "Emitir ou renovar um certificado digital quase sempre acontece em um momento de urgência: uma nota fiscal parada, um contrato aguardando assinatura ou um prazo contábil que não pode esperar. Na Notum Digital, você não fica preso a um atendimento engessado de call center. Aqui, você fala com uma equipe liderada de perto por quem domina cada etapa da validação.",
-            "Com escritório físico em Mesquita (RJ) e atendimento por videoconferência para todo o Brasil, a Notum dá continuidade a uma trajetória iniciada em 1998 unindo rigor técnico e clareza do início ao fim. Da conferência dos documentos ao certificado funcionando no seu sistema, o compromisso de Vinicius Carpes é direto: transparência total para manter sua empresa operando sem travas.",
+            "Com 7 anos de atuação no ramo, escritório físico em Mesquita (RJ) e atendimento por videoconferência para todo o Brasil, a Notum une rigor técnico e clareza do início ao fim. Da conferência dos documentos ao certificado funcionando no seu sistema, o compromisso de Vinicius Carpes é direto: transparência total para manter sua empresa operando sem travas.",
           ]}
           quote="Certificado digital não pode ser uma dor de cabeça burocrática. Nosso papel é orientar com clareza, validar com agilidade e garantir que você saia operando com segurança."
           highlights={[

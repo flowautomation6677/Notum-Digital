@@ -83,7 +83,7 @@ export default function HomePage() {
                 {/* Badge de Autoridade */}
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-navy/60 border border-brand-sky/30 text-brand-sky text-[11px] sm:text-xs font-semibold uppercase tracking-wider backdrop-blur-sm">
                   <ShieldCheck className="w-3.5 h-3.5 text-brand-sky flex-shrink-0" aria-hidden="true" />
-                  <span>Em atividade desde 1998 · Mesquita (RJ) e todo o Brasil</span>
+                  <span>7 anos de atuação · Mesquita (RJ) e todo o Brasil</span>
                 </div>
 
                 {/* H1 Principal */}
@@ -177,7 +177,7 @@ export default function HomePage() {
                 </p>
 
                 <p className="text-base text-gray-300 leading-relaxed">
-                  Do suporte técnico do dia a dia à emissão de certificados digitais que sua empresa não pode ficar sem, a Notum existe para eliminar a insegurança da tecnologia no seu negócio. Em atividade desde 1998, com escritório em Mesquita (RJ) e atendimento para todo o Brasil.
+                  Do suporte técnico do dia a dia à emissão de certificados digitais que sua empresa não pode ficar sem, a Notum existe para eliminar a insegurança da tecnologia no seu negócio. Com 7 anos de atuação no ramo, escritório em Mesquita (RJ) e atendimento para todo o Brasil.
                 </p>
 
                 <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -202,10 +202,10 @@ export default function HomePage() {
                     />
                     <h3 className="font-bold text-white text-sm mb-1.5 flex items-center gap-2">
                       <Award className="w-4 h-4 text-brand-sky flex-shrink-0" aria-hidden="true" />
-                      <span>Desde 1998</span>
+                      <span>7 Anos de Atuação</span>
                     </h3>
                     <p className="text-xs text-gray-300/85 leading-relaxed">
-                      Quase 3 décadas de solidez contínua, compromisso ético e suporte sem rodeios.
+                      7+ anos de experiência com solidez, compromisso ético e suporte sem rodeios.
                     </p>
                   </div>
                 </div>
@@ -422,9 +422,9 @@ export default function HomePage() {
               {/* Diferencial 4 */}
               <div className="bg-brand-navy/80 rounded-xl p-6 border border-brand-sky/20 backdrop-blur-sm space-y-3">
                 <div className="text-brand-sky font-bold text-2xl">04</div>
-                <h4 className="font-bold text-lg text-white">Quase 30 Anos</h4>
+                <h4 className="font-bold text-lg text-white">7 Anos de Atuação</h4>
                 <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
-                  Presença consolidada desde 1998, com experiência acumulada em soluções tecnológicas corporativas.
+                  Experiência consolidada atuando há 7 anos no ramo com soluções tecnológicas corporativas e certificação digital.
                 </p>
               </div>
             </div>
@@ -442,7 +442,7 @@ export default function HomePage() {
           lead="Sob a direção de Vinicius Carpes, a Notum une rigor técnico e atendimento próximo, da certificação digital à assistência técnica e soluções em TI."
           paragraphs={[
             "Tecnologia corporativa exige confiança. Quando um certificado vence, um equipamento para ou sua empresa precisa estruturar a operação, ninguém quer perder horas repetindo o mesmo problema para atendentes diferentes.",
-            "À frente da Notum Digital, Vinicius Carpes mantém um padrão simples e raro no setor: atendimento técnico direto, diagnóstico transparente e compromisso real com prazos. Com escritório físico em Mesquita (RJ) e atendimento para todo o Brasil, a operação dá continuidade a uma história construída desde 1998. Você sabe exatamente com quem está falando e quem responde pelo resultado.",
+            "À frente da Notum Digital, Vinicius Carpes atua há 7 anos no ramo mantendo um padrão simples e raro no setor: atendimento técnico direto, diagnóstico transparente e compromisso real com prazos. Com escritório físico em Mesquita (RJ) e atendimento para todo o Brasil, você sabe exatamente com quem está falando e quem responde pelo resultado.",
           ]}
           quote="Tecnologia precisa trabalhar a favor do seu negócio. Nosso compromisso é entregar segurança, clareza e um atendimento em que você pode confiar de verdade."
           highlights={[

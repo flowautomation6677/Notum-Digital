@@ -168,7 +168,7 @@ export function HeroAuthorityCard() {
         <div className="relative mt-7 pt-6 border-t border-white/10 grid grid-cols-2 gap-3.5">
           <div className="rounded-xl bg-[#0e1922]/75 border border-white/10 px-4 py-3.5 text-left transition-colors hover:border-brand-sky/35">
             <span className="block text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-              27+
+              7+
             </span>
             <span className="block text-xs text-gray-300/85 mt-0.5">
               Anos de atuação

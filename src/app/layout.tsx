@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     template: "%s | Notum Tecnologia",
   },
   description:
-    "A Notum Tecnologia une produtos, assistência técnica e certificação digital em todo o Brasil, com escritório em Mesquita (RJ). Em atividade desde 1998.",
+    "A Notum Tecnologia une produtos, assistência técnica e certificação digital em todo o Brasil, com escritório em Mesquita (RJ). 7 anos de atuação no ramo.",
   keywords: [
     "Certificado Digital",
     "Certificado Digital Online",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Notum Tecnologia | Certificação e TI",
     description:
-      "A Notum une assistência técnica, produtos e certificados digitais em todo o Brasil, com escritório em Mesquita (RJ). Desde 1998.",
+      "A Notum une assistência técnica, produtos e certificados digitais em todo o Brasil, com escritório em Mesquita (RJ). 7 anos de atuação no ramo.",
     images: ["/brand/logo/logo-principal.png"],
   },
   robots: {
@@ -75,7 +75,6 @@ export default function RootLayout({
     alternateName: "Notum Tecnologia",
     description:
       "Consultoria em TI, assistência técnica e emissão de certificados digitais e-CNPJ e e-CPF.",
-    foundingDate: "1998-08-25",
     taxID: "02.765.891/0001-00",
     address: {
       "@type": "PostalAddress",
