@@ -1,9 +1,23 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { MessageCircle } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { getWhatsAppLink } from "@/lib/utils";
+
+function WhatsAppLogo({ className }: { className?: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+    >
+      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.125 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm0 18.266c-1.484 0-2.938-.391-4.203-1.141l-.312-.172-3.125.812.828-3.047-.203-.312c-.828-1.312-1.266-2.844-1.266-4.422 0-4.578 3.719-8.297 8.297-8.297 2.219 0 4.297.859 5.859 2.438 1.563 1.563 2.422 3.656 2.422 5.875-.016 4.562-3.734 8.266-8.297 8.266zm4.547-6.203c-.25-.125-1.469-.734-1.703-.812-.234-.094-.391-.125-.563.125-.172.25-.641.812-.797.984-.141.172-.297.188-.547.063-.25-.125-1.047-.391-2-1.234-.734-.656-1.234-1.469-1.391-1.719-.141-.25-.016-.391.109-.516.109-.109.25-.297.375-.438.125-.141.172-.25.25-.422.078-.172.047-.312-.016-.438-.063-.125-.563-1.344-.766-1.844-.203-.484-.406-.422-.563-.422-.141 0-.312-.016-.484-.016s-.438.063-.672.312c-.234.25-.891.875-.891 2.125s.906 2.469 1.031 2.641c.125.172 1.797 2.75 4.359 3.844.609.266 1.078.422 1.453.547.609.188 1.172.156 1.609.094.484-.078 1.469-.609 1.688-1.188.203-.594.203-1.094.141-1.203-.063-.109-.234-.172-.484-.297z" />
+    </svg>
+  );
+}
 
 interface WhatsAppFloatingProps {
   message?: string;
@@ -54,17 +68,17 @@ export function WhatsAppFloating({
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 20, scale: 0.85 }}
           transition={{ duration: 0.25, ease: "easeOut" }}
-          className="fixed bottom-6 right-6 z-50 flex items-center"
+          className="fixed bottom-[calc(1rem_+_env(safe-area-inset-bottom,0px))] right-[calc(1rem_+_env(safe-area-inset-right,0px))] sm:bottom-[calc(1.5rem_+_env(safe-area-inset-bottom,0px))] sm:right-[calc(1.5rem_+_env(safe-area-inset-right,0px))] z-50 flex items-center max-w-[calc(100vw_-_2rem_-_env(safe-area-inset-left,0px)_-_env(safe-area-inset-right,0px))]"
         >
           <a
             href={getWhatsAppLink(message)}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Falar conosco no WhatsApp"
-            className="group flex items-center gap-2.5 bg-[#25D366] text-[#0d2a1a] hover:bg-[#2fe671] active:bg-[#20bd5a] font-bold px-4 py-3 sm:px-5 sm:py-3.5 rounded-full shadow-2xl shadow-[#25D366]/30 border-2 border-white/20 transition-all duration-200 hover:scale-105 active:scale-95"
+            className="group flex h-14 w-14 sm:h-auto sm:w-auto items-center justify-center sm:gap-2.5 bg-[#25D366] text-white hover:bg-[#20bd5a] active:bg-[#1da851] sm:px-5 sm:py-3.5 rounded-full shadow-2xl shadow-[#25D366]/30 border-2 border-white/20 transition-all duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#18242A] max-w-full"
           >
-            <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6 text-[#0d2a1a] fill-current" />
-            <span className="hidden sm:inline text-sm font-semibold tracking-wide text-[#0d2a1a]">
+            <WhatsAppLogo className="w-7 h-7 sm:w-6 sm:h-6 shrink-0 text-white" />
+            <span className="hidden sm:inline whitespace-nowrap text-sm font-semibold tracking-wide text-white">
               Falar no WhatsApp
             </span>
           </a>
