@@ -21,26 +21,18 @@ function WhatsAppLogo({ className }: { className?: string }) {
 
 interface WhatsAppFloatingProps {
   message?: string;
-  heroElementId?: string;
   finalCtaElementId?: string;
 }
 
 export function WhatsAppFloating({
   message = "Olá! Vim pelo site da Notum Tecnologia e gostaria de mais informações.",
-  heroElementId = "hero-section",
   finalCtaElementId = "final-cta-section",
 }: WhatsAppFloatingProps) {
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
     const handleScroll = () => {
-      const heroEl = document.getElementById(heroElementId);
       const finalCtaEl = document.getElementById(finalCtaElementId);
-
-      const scrollY = window.scrollY || window.pageYOffset;
-      const heroHeight = heroEl ? heroEl.offsetHeight - 100 : 400;
-
-      let isPastHero = scrollY > heroHeight;
       let isInsideFinalCta = false;
 
       if (finalCtaEl) {
@@ -51,14 +43,18 @@ export function WhatsAppFloating({
         }
       }
 
-      setIsVisible(isPastHero && !isInsideFinalCta);
+      setIsVisible(!isInsideFinalCta);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll, { passive: true });
     handleScroll();
 
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [heroElementId, finalCtaElementId]);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
+  }, [finalCtaElementId]);
 
   return (
     <AnimatePresence>
