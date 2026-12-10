@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { MOTION_EASE, StaggerGroup, StaggerItem } from "@/components/ui/motion";
 import { TechnicalGridOverlay } from "@/components/brand/geometric-pattern";
 import { cn, getWhatsAppLink } from "@/lib/utils";
 
@@ -47,18 +48,18 @@ export function FounderSection({
   const motionProps = {
     initial: prefersReducedMotion ? false : { opacity: 0, y: 18 },
     whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, amount: 0.2 },
-    transition: { duration: prefersReducedMotion ? 0 : 0.45, ease: "easeOut" as const },
+    viewport: { once: true, amount: 0.15 },
+    transition: { duration: prefersReducedMotion ? 0 : 0.48, ease: MOTION_EASE },
   };
 
   const textMotionProps = {
     initial: prefersReducedMotion ? false : { opacity: 0, y: 18 },
     whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, amount: 0.2 },
+    viewport: { once: true, amount: 0.15 },
     transition: {
-      duration: prefersReducedMotion ? 0 : 0.45,
+      duration: prefersReducedMotion ? 0 : 0.48,
       delay: prefersReducedMotion ? 0 : 0.08,
-      ease: "easeOut" as const,
+      ease: MOTION_EASE,
     },
   };
 
@@ -172,17 +173,21 @@ export function FounderSection({
             </blockquote>
 
             {/* Pilares de Liderança (layout editorial sem ícones repetidos) */}
-            <div className="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-6 border-t border-brand-slate/25">
+            <StaggerGroup
+              className="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-6 border-t border-brand-slate/25"
+              staggerDelay={0.07}
+              delayChildren={0.08}
+            >
               {highlights.map((item, index) => (
-                <div key={index} className="space-y-1.5">
+                <StaggerItem key={index} className="space-y-1.5" y={12} duration={0.4}>
                   <div className="w-7 h-0.5 bg-brand-sky/70" aria-hidden="true" />
                   <h3 className="text-sm font-bold text-white">{item.label}</h3>
                   <p className="text-sm lg:text-xs text-gray-400 leading-relaxed">
                     {item.description}
                   </p>
-                </div>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerGroup>
 
             {ctaLabel && whatsappMessage && (
               <div className="pt-2">

@@ -2,6 +2,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Phone, Mail, Instagram, Facebook, ShieldCheck, ArrowUpRight } from "lucide-react";
+import { Reveal } from "@/components/ui/motion";
 import {
   NOTUM_ADDRESS,
   NOTUM_CNPJ,
@@ -14,7 +15,7 @@ import {
 export function Footer() {
   return (
     <footer className="bg-[#121a1e] border-t border-brand-slate/20 text-gray-300 pt-14 sm:pt-16 pb-24 sm:pb-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" y={14} duration={0.45}>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-10 sm:pb-12 border-b border-brand-slate/20">
           {/* Coluna 1: Marca e Posicionamento (5 colunas) */}
           <div className="md:col-span-2 lg:col-span-5 space-y-4">
@@ -70,10 +71,10 @@ export function Footer() {
               <li className="pt-1">
                 <Link
                   href="/certificado-digital/"
-                  className="inline-flex items-center gap-1 text-brand-sky hover:underline font-medium text-sm lg:text-xs min-h-[44px] lg:min-h-0 py-2 lg:py-0"
+                  className="group inline-flex items-center gap-1 text-brand-sky hover:underline font-medium text-sm lg:text-xs min-h-[44px] lg:min-h-0 py-2 lg:py-0"
                 >
                   <span>Landing Certificado Digital</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 lg:w-3 lg:h-3 shrink-0" />
+                  <ArrowUpRight className="w-3.5 h-3.5 lg:w-3 lg:h-3 shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" />
                 </Link>
               </li>
             </ul>
@@ -146,7 +147,7 @@ export function Footer() {
             Certificação Digital, Controle de Uso e Atendimento Delivery
           </p>
         </div>
-      </div>
+      </Reveal>
     </footer>
   );
 }

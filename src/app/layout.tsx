@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { MotionProvider } from "@/components/providers/motion-provider";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -109,7 +110,7 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-brand-petroleum text-white antialiased selection:bg-brand-sky selection:text-brand-petroleum">
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

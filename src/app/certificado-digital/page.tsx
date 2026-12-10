@@ -20,6 +20,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Accordion, FAQItem } from "@/components/ui/accordion";
 import { WhatsAppFloating } from "@/components/ui/whatsapp-floating";
+import { HeroEntrance, HeroItem, Reveal, StaggerGroup, StaggerItem } from "@/components/ui/motion";
 import { NotumGeometricPattern, TechnicalGridOverlay } from "@/components/brand/geometric-pattern";
 import { GoogleReviewsSection } from "@/components/brand/google-reviews-section";
 import { FounderSection } from "@/components/brand/founder-section";
@@ -121,104 +122,118 @@ export default function CertificadoDigitalPage() {
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 items-center">
               {/* Coluna Texto (7 Colunas) */}
-              <div className="lg:col-span-7 space-y-6 text-left">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-sky/15 border border-brand-sky/40 text-brand-sky text-xs font-bold uppercase tracking-wider leading-snug">
-                  <ShieldCheck className="w-4 h-4 flex-shrink-0" />
-                  <span>Emissão Rápida e Homologada ICP-Brasil</span>
-                </div>
+              <HeroEntrance className="lg:col-span-7 space-y-6 text-left">
+                <HeroItem>
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-sky/15 border border-brand-sky/40 text-brand-sky text-xs font-bold uppercase tracking-wider leading-snug">
+                    <ShieldCheck className="w-4 h-4 flex-shrink-0" />
+                    <span>Emissão Rápida e Homologada ICP-Brasil</span>
+                  </div>
+                </HeroItem>
 
-                <h1 className="text-[1.75rem] sm:text-4xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight text-white leading-[1.14] sm:leading-[1.12]">
-                  Seu certificado digital, emitido hoje:{" "}
-                  <span className="text-brand-sky underline decoration-brand-sky/40 underline-offset-4">
-                    sem fila, sem enrolação
-                  </span>
-                </h1>
+                <HeroItem>
+                  <h1 className="text-[1.75rem] sm:text-4xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight text-white leading-[1.14] sm:leading-[1.12]">
+                    Seu certificado digital, emitido hoje:{" "}
+                    <span className="text-brand-sky underline decoration-brand-sky/40 underline-offset-4">
+                      sem fila, sem enrolação
+                    </span>
+                  </h1>
+                </HeroItem>
 
-                <p className="text-base sm:text-lg text-gray-200 leading-relaxed max-w-2xl">
-                  e-CNPJ e e-CPF com validação simples e suporte de quem entende do assunto. A Notum cuida da burocracia para você continuar faturando, emitindo nota e assinando documentos sem travar.
-                </p>
+                <HeroItem>
+                  <p className="text-base sm:text-lg text-gray-200 leading-relaxed max-w-2xl">
+                    e-CNPJ e e-CPF com validação simples e suporte de quem entende do assunto. A Notum cuida da burocracia para você continuar faturando, emitindo nota e assinando documentos sem travar.
+                  </p>
+                </HeroItem>
 
                 {/* Bloco de Conversão Direto */}
-                <div className="pt-2 space-y-2 sm:space-y-3">
-                  <Button
-                    href={getWhatsAppLink("Olá! Preciso emitir meu certificado digital agora (e-CNPJ / e-CPF).")}
-                    isExternal
-                    variant="primary"
-                    size="xl"
-                    className="w-full sm:w-auto"
-                    rightIcon={<ArrowRight className="w-5 h-5" />}
-                  >
-                    Emitir meu certificado agora
-                  </Button>
-
-                  <div>
-                    <a
-                      href={getWhatsAppLink("Olá! Já sei qual certificado preciso e gostaria de agilizar pelo WhatsApp.")}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm sm:text-xs text-brand-sky hover:underline font-medium min-h-[44px] lg:min-h-0 py-2 lg:py-0"
+                <HeroItem>
+                  <div className="pt-2 space-y-2 sm:space-y-3">
+                    <Button
+                      href={getWhatsAppLink("Olá! Preciso emitir meu certificado digital agora (e-CNPJ / e-CPF).")}
+                      isExternal
+                      variant="primary"
+                      size="xl"
+                      className="w-full sm:w-auto"
+                      rightIcon={<ArrowRight className="w-5 h-5" />}
                     >
-                      <span>Já sei o que preciso → falar direto no WhatsApp</span>
-                    </a>
+                      Emitir meu certificado agora
+                    </Button>
+
+                    <div>
+                      <a
+                        href={getWhatsAppLink("Olá! Já sei qual certificado preciso e gostaria de agilizar pelo WhatsApp.")}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-sm sm:text-xs text-brand-sky hover:underline font-medium min-h-[44px] lg:min-h-0 py-2 lg:py-0"
+                      >
+                        <span>Já sei o que preciso → falar direto no WhatsApp</span>
+                      </a>
+                    </div>
                   </div>
-                </div>
+                </HeroItem>
 
                 {/* Linha de Confiança (Microcopy) */}
-                <div className="pt-4 border-t border-brand-slate/20 text-xs text-gray-300 flex flex-col sm:flex-row sm:flex-wrap gap-x-4 gap-y-2">
-                  <span className="font-semibold text-white">
-                    Escritório em Mesquita (RJ) e atendimento em todo o Brasil
-                  </span>
-                  <span className="hidden sm:inline text-brand-slate">•</span>
-                  <span>7 anos de atuação</span>
-                  <span className="hidden sm:inline text-brand-slate">•</span>
-                  <span>Atendimento direto, sem call center</span>
-                  <span className="hidden sm:inline text-brand-slate">•</span>
-                  <span>Videoconferência ou Presencial</span>
-                </div>
-              </div>
+                <HeroItem>
+                  <div className="pt-4 border-t border-brand-slate/20 text-xs text-gray-300 flex flex-col sm:flex-row sm:flex-wrap gap-x-4 gap-y-2">
+                    <span className="font-semibold text-white">
+                      Escritório em Mesquita (RJ) e atendimento em todo o Brasil
+                    </span>
+                    <span className="hidden sm:inline text-brand-slate">•</span>
+                    <span>7 anos de atuação</span>
+                    <span className="hidden sm:inline text-brand-slate">•</span>
+                    <span>Atendimento direto, sem call center</span>
+                    <span className="hidden sm:inline text-brand-slate">•</span>
+                    <span>Videoconferência ou Presencial</span>
+                  </div>
+                </HeroItem>
+              </HeroEntrance>
 
               {/* Coluna Visual (5 Colunas) - Lupa em Traço Fino Sangrando */}
               <div className="lg:col-span-5 relative flex justify-center">
-                <div className="relative w-full max-w-md bg-brand-petroleum-card/90 rounded-2xl border border-brand-sky/40 p-5 sm:p-8 shadow-2xl backdrop-blur-md space-y-5 sm:space-y-6">
-                  <div className="flex items-center justify-between gap-2 border-b border-brand-slate/20 pb-4">
-                    <div className="flex items-center gap-2">
-                      <div className="w-3 h-3 rounded-full bg-red-400" />
-                      <div className="w-3 h-3 rounded-full bg-yellow-400" />
-                      <div className="w-3 h-3 rounded-full bg-green-400" />
-                    </div>
-                    <span className="text-[11px] font-mono text-brand-sky font-semibold tracking-wider">
-                      CERTIFICADOR NOTUM
-                    </span>
-                  </div>
+                <HeroEntrance delayChildren={0.1} className="relative w-full max-w-md z-10">
+                  <HeroItem y={16} duration={0.48}>
+                    <div className="relative w-full bg-brand-petroleum-card/90 rounded-2xl border border-brand-sky/40 p-5 sm:p-8 shadow-2xl backdrop-blur-md space-y-5 sm:space-y-6">
+                      <div className="flex items-center justify-between gap-2 border-b border-brand-slate/20 pb-4">
+                        <div className="flex items-center gap-2">
+                          <div className="w-3 h-3 rounded-full bg-red-400" />
+                          <div className="w-3 h-3 rounded-full bg-yellow-400" />
+                          <div className="w-3 h-3 rounded-full bg-green-400" />
+                        </div>
+                        <span className="text-[11px] font-mono text-brand-sky font-semibold tracking-wider">
+                          CERTIFICADOR NOTUM
+                        </span>
+                      </div>
 
-                  <div className="space-y-3">
-                    <div className="p-4 rounded-xl bg-brand-navy border border-brand-sky/30">
-                      <div className="flex items-center gap-3">
-                        <Lock className="w-5 h-5 text-brand-sky flex-shrink-0" />
-                        <div>
-                          <h4 className="font-bold text-white text-sm">e-CNPJ A1 / A3</h4>
-                          <p className="text-xs text-gray-300">Para empresas, emissão de NF-e e Receita</p>
+                      <div className="space-y-3">
+                        <div className="p-4 rounded-xl bg-brand-navy border border-brand-sky/30 transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-brand-sky/55 hover:shadow-lg hover:shadow-black/30 motion-reduce:hover:translate-y-0">
+                          <div className="flex items-center gap-3">
+                            <Lock className="w-5 h-5 text-brand-sky flex-shrink-0" />
+                            <div>
+                              <h4 className="font-bold text-white text-sm">e-CNPJ A1 / A3</h4>
+                              <p className="text-xs text-gray-300">Para empresas, emissão de NF-e e Receita</p>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="p-4 rounded-xl bg-brand-navy border border-brand-sky/30 transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-brand-sky/55 hover:shadow-lg hover:shadow-black/30 motion-reduce:hover:translate-y-0">
+                          <div className="flex items-center gap-3">
+                            <FileCheck className="w-5 h-5 text-brand-sky flex-shrink-0" />
+                            <div>
+                              <h4 className="font-bold text-white text-sm">e-CPF A1 / A3</h4>
+                              <p className="text-xs text-gray-300">Para pessoa física, assinaturas e procurações</p>
+                            </div>
+                          </div>
                         </div>
                       </div>
-                    </div>
 
-                    <div className="p-4 rounded-xl bg-brand-navy border border-brand-sky/30">
-                      <div className="flex items-center gap-3">
-                        <FileCheck className="w-5 h-5 text-brand-sky flex-shrink-0" />
-                        <div>
-                          <h4 className="font-bold text-white text-sm">e-CPF A1 / A3</h4>
-                          <p className="text-xs text-gray-300">Para pessoa física, assinaturas e procurações</p>
-                        </div>
+                      <div className="p-3.5 rounded-lg bg-brand-sky/10 border border-brand-sky/30 text-center">
+                        <span className="text-xs font-semibold text-brand-sky block">
+                          Validação Rápida · Sem Espera em Fila
+                        </span>
                       </div>
                     </div>
-                  </div>
-
-                  <div className="p-3.5 rounded-lg bg-brand-sky/10 border border-brand-sky/30 text-center">
-                    <span className="text-xs font-semibold text-brand-sky block">
-                      Validação Rápida · Sem Espera em Fila
-                    </span>
-                  </div>
-                </div>
+                  </HeroItem>
+                </HeroEntrance>
 
                 {/* Símbolo Sangrando no Fundo */}
                 <div
@@ -242,7 +257,7 @@ export default function CertificadoDigitalPage() {
         ========================================================= */}
         <section className="py-16 sm:py-24 bg-[#141e23] border-t border-b border-brand-slate/20">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 space-y-3">
+            <Reveal className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 space-y-3">
               <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-red-300 bg-red-950/40 px-3 py-1 rounded border border-red-800/40">
                 <AlertTriangle className="w-4 h-4 text-red-400 flex-shrink-0" />
                 <span>Risco Operacional Imediato</span>
@@ -250,73 +265,81 @@ export default function CertificadoDigitalPage() {
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
                 Um certificado vencido trava mais do que você imagina
               </h2>
-            </div>
+            </Reveal>
 
             {/* Grid 2x2 de Consequências */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+            <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5" staggerDelay={0.07}>
               {/* Consequência 1 */}
-              <div className="flex items-start gap-4 p-5 sm:p-6 rounded-xl bg-brand-petroleum-card border border-brand-slate/30">
-                <div className="p-2.5 rounded-lg bg-red-500/10 text-red-400 border border-red-500/20 flex-shrink-0">
-                  <AlertTriangle className="w-5 h-5" />
+              <StaggerItem className="flex">
+                <div className="w-full flex items-start gap-4 p-5 sm:p-6 rounded-xl bg-brand-petroleum-card border border-brand-slate/30 transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-1 hover:border-brand-slate/60 hover:shadow-xl hover:shadow-black/30 motion-reduce:hover:translate-y-0">
+                  <div className="p-2.5 rounded-lg bg-red-500/10 text-red-400 border border-red-500/20 flex-shrink-0">
+                    <AlertTriangle className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-white text-base mb-1">
+                      Nota fiscal eletrônica bloqueada
+                    </h4>
+                    <p className="text-sm text-gray-300 leading-relaxed">
+                      Sua empresa para de faturar e expedir mercadorias de forma imediata.
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h4 className="font-bold text-white text-base mb-1">
-                    Nota fiscal eletrônica bloqueada
-                  </h4>
-                  <p className="text-sm text-gray-300 leading-relaxed">
-                    Sua empresa para de faturar e expedir mercadorias de forma imediata.
-                  </p>
-                </div>
-              </div>
+              </StaggerItem>
 
               {/* Consequência 2 */}
-              <div className="flex items-start gap-4 p-5 sm:p-6 rounded-xl bg-brand-petroleum-card border border-brand-slate/30">
-                <div className="p-2.5 rounded-lg bg-red-500/10 text-red-400 border border-red-500/20 flex-shrink-0">
-                  <AlertTriangle className="w-5 h-5" />
+              <StaggerItem className="flex">
+                <div className="w-full flex items-start gap-4 p-5 sm:p-6 rounded-xl bg-brand-petroleum-card border border-brand-slate/30 transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-1 hover:border-brand-slate/60 hover:shadow-xl hover:shadow-black/30 motion-reduce:hover:translate-y-0">
+                  <div className="p-2.5 rounded-lg bg-red-500/10 text-red-400 border border-red-500/20 flex-shrink-0">
+                    <AlertTriangle className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-white text-base mb-1">
+                      Acesso suspenso a sistemas do governo
+                    </h4>
+                    <p className="text-sm text-gray-300 leading-relaxed">
+                      Bloqueio no eSocial, Receita Federal, FGTS e participação em licitações.
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h4 className="font-bold text-white text-base mb-1">
-                    Acesso suspenso a sistemas do governo
-                  </h4>
-                  <p className="text-sm text-gray-300 leading-relaxed">
-                    Bloqueio no eSocial, Receita Federal, FGTS e participação em licitações.
-                  </p>
-                </div>
-              </div>
+              </StaggerItem>
 
               {/* Consequência 3 */}
-              <div className="flex items-start gap-4 p-5 sm:p-6 rounded-xl bg-brand-petroleum-card border border-brand-slate/30">
-                <div className="p-2.5 rounded-lg bg-red-500/10 text-red-400 border border-red-500/20 flex-shrink-0">
-                  <AlertTriangle className="w-5 h-5" />
+              <StaggerItem className="flex">
+                <div className="w-full flex items-start gap-4 p-5 sm:p-6 rounded-xl bg-brand-petroleum-card border border-brand-slate/30 transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-1 hover:border-brand-slate/60 hover:shadow-xl hover:shadow-black/30 motion-reduce:hover:translate-y-0">
+                  <div className="p-2.5 rounded-lg bg-red-500/10 text-red-400 border border-red-500/20 flex-shrink-0">
+                    <AlertTriangle className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-white text-base mb-1">
+                      Assinatura de contratos travada
+                    </h4>
+                    <p className="text-sm text-gray-300 leading-relaxed">
+                      Perda de prazos judiciais, contratos societários e fechamento de novos negócios.
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h4 className="font-bold text-white text-base mb-1">
-                    Assinatura de contratos travada
-                  </h4>
-                  <p className="text-sm text-gray-300 leading-relaxed">
-                    Perda de prazos judiciais, contratos societários e fechamento de novos negócios.
-                  </p>
-                </div>
-              </div>
+              </StaggerItem>
 
               {/* Consequência 4 */}
-              <div className="flex items-start gap-4 p-5 sm:p-6 rounded-xl bg-brand-petroleum-card border border-brand-slate/30">
-                <div className="p-2.5 rounded-lg bg-red-500/10 text-red-400 border border-red-500/20 flex-shrink-0">
-                  <AlertTriangle className="w-5 h-5" />
+              <StaggerItem className="flex">
+                <div className="w-full flex items-start gap-4 p-5 sm:p-6 rounded-xl bg-brand-petroleum-card border border-brand-slate/30 transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-1 hover:border-brand-slate/60 hover:shadow-xl hover:shadow-black/30 motion-reduce:hover:translate-y-0">
+                  <div className="p-2.5 rounded-lg bg-red-500/10 text-red-400 border border-red-500/20 flex-shrink-0">
+                    <AlertTriangle className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-white text-base mb-1">
+                      Movimentação bancária PJ bloqueada
+                    </h4>
+                    <p className="text-sm text-gray-300 leading-relaxed">
+                      Impossibilidade de validar transações em bancos que exigem certificado digital ativo.
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h4 className="font-bold text-white text-base mb-1">
-                    Movimentação bancária PJ bloqueada
-                  </h4>
-                  <p className="text-sm text-gray-300 leading-relaxed">
-                    Impossibilidade de validar transações em bancos que exigem certificado digital ativo.
-                  </p>
-                </div>
-              </div>
-            </div>
+              </StaggerItem>
+            </StaggerGroup>
 
             {/* Fechamento com CTA */}
-            <div className="mt-10 sm:mt-12 text-center space-y-4 max-w-xl mx-auto">
+            <Reveal delay={0.08} className="mt-10 sm:mt-12 text-center space-y-4 max-w-xl mx-auto">
               <p className="text-sm sm:text-base text-gray-300 font-medium">
                 Quanto mais você adia, maior o risco de precisar resolver isso correndo, sem tempo para escolher com calma.
               </p>
@@ -329,7 +352,7 @@ export default function CertificadoDigitalPage() {
               >
                 Resolver isso agora
               </Button>
-            </div>
+            </Reveal>
           </div>
         </section>
 
@@ -338,7 +361,7 @@ export default function CertificadoDigitalPage() {
         ========================================================= */}
         <section className="py-16 sm:py-24 lg:py-32 bg-brand-petroleum relative">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-20 space-y-4">
+            <Reveal className="text-center max-w-3xl mx-auto mb-12 sm:mb-20 space-y-4">
               <span className="text-xs font-bold uppercase tracking-widest text-brand-sky">
                 Processo Transparente
               </span>
@@ -348,54 +371,62 @@ export default function CertificadoDigitalPage() {
               <p className="text-base sm:text-lg text-gray-300">
                 Sem filas e sem jargões burocráticos. Você sabe exatamente o que está acontecendo em cada etapa.
               </p>
-            </div>
+            </Reveal>
 
             {/* Timeline Horizontal no Desktop / Vertical no Mobile */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 relative">
+            <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 relative" staggerDelay={0.08}>
               {/* Passo 1 */}
-              <div className="relative flex flex-col p-6 rounded-2xl bg-brand-petroleum-card border border-brand-sky/40 space-y-4 shadow-lg">
-                <div className="text-4xl font-extrabold text-brand-sky">01</div>
-                <h3 className="text-lg font-bold text-white">
-                  Você fala com a Notum e diz o que precisa
-                </h3>
-                <p className="text-sm text-gray-300 leading-relaxed">
-                  Sem formulário longo, sem robô: atendimento direto com quem resolve.
-                </p>
-              </div>
+              <StaggerItem className="flex">
+                <div className="relative w-full flex flex-col p-6 rounded-2xl bg-brand-petroleum-card border border-brand-sky/40 space-y-4 shadow-lg transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-1 hover:border-brand-sky/70 hover:shadow-2xl hover:shadow-brand-sky/10 motion-reduce:hover:translate-y-0">
+                  <div className="text-4xl font-extrabold text-brand-sky">01</div>
+                  <h3 className="text-lg font-bold text-white">
+                    Você fala com a Notum e diz o que precisa
+                  </h3>
+                  <p className="text-sm text-gray-300 leading-relaxed">
+                    Sem formulário longo, sem robô: atendimento direto com quem resolve.
+                  </p>
+                </div>
+              </StaggerItem>
 
               {/* Passo 2 */}
-              <div className="relative flex flex-col p-6 rounded-2xl bg-brand-petroleum-card border border-brand-slate/30 space-y-4 shadow-lg">
-                <div className="text-4xl font-extrabold text-brand-slate">02</div>
-                <h3 className="text-lg font-bold text-white">
-                  Você envia os documentos
-                </h3>
-                <p className="text-sm text-gray-300 leading-relaxed">
-                  Lista simples e objetiva: avisamos exatamente o que falta para não perder tempo.
-                </p>
-              </div>
+              <StaggerItem className="flex">
+                <div className="relative w-full flex flex-col p-6 rounded-2xl bg-brand-petroleum-card border border-brand-slate/30 space-y-4 shadow-lg transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-1 hover:border-brand-sky/45 hover:shadow-2xl hover:shadow-black/30 motion-reduce:hover:translate-y-0">
+                  <div className="text-4xl font-extrabold text-brand-slate">02</div>
+                  <h3 className="text-lg font-bold text-white">
+                    Você envia os documentos
+                  </h3>
+                  <p className="text-sm text-gray-300 leading-relaxed">
+                    Lista simples e objetiva: avisamos exatamente o que falta para não perder tempo.
+                  </p>
+                </div>
+              </StaggerItem>
 
               {/* Passo 3 */}
-              <div className="relative flex flex-col p-6 rounded-2xl bg-brand-petroleum-card border border-brand-slate/30 space-y-4 shadow-lg">
-                <div className="text-4xl font-extrabold text-brand-slate">03</div>
-                <h3 className="text-lg font-bold text-white">
-                  Você faz a validação
-                </h3>
-                <p className="text-sm text-gray-300 leading-relaxed">
-                  Presencial ou por videoconferência, o que for mais rápido e cômodo para você.
-                </p>
-              </div>
+              <StaggerItem className="flex">
+                <div className="relative w-full flex flex-col p-6 rounded-2xl bg-brand-petroleum-card border border-brand-slate/30 space-y-4 shadow-lg transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-1 hover:border-brand-sky/45 hover:shadow-2xl hover:shadow-black/30 motion-reduce:hover:translate-y-0">
+                  <div className="text-4xl font-extrabold text-brand-slate">03</div>
+                  <h3 className="text-lg font-bold text-white">
+                    Você faz a validação
+                  </h3>
+                  <p className="text-sm text-gray-300 leading-relaxed">
+                    Presencial ou por videoconferência, o que for mais rápido e cômodo para você.
+                  </p>
+                </div>
+              </StaggerItem>
 
               {/* Passo 4 */}
-              <div className="relative flex flex-col p-6 rounded-2xl bg-brand-petroleum-card border border-brand-sky/40 space-y-4 shadow-lg bg-gradient-to-b from-[#1e3440] to-brand-petroleum-card">
-                <div className="text-4xl font-extrabold text-brand-sky">04</div>
-                <h3 className="text-lg font-bold text-white">
-                  Seu certificado está pronto para uso
-                </h3>
-                <p className="text-sm text-gray-300 leading-relaxed">
-                  Emitido e validado, sem pendência para você resolver depois. Pronto para operar.
-                </p>
-              </div>
-            </div>
+              <StaggerItem className="flex">
+                <div className="relative w-full flex flex-col p-6 rounded-2xl bg-brand-petroleum-card border border-brand-sky/40 space-y-4 shadow-lg bg-gradient-to-b from-[#1e3440] to-brand-petroleum-card transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-1 hover:border-brand-sky/70 hover:shadow-2xl hover:shadow-brand-sky/10 motion-reduce:hover:translate-y-0">
+                  <div className="text-4xl font-extrabold text-brand-sky">04</div>
+                  <h3 className="text-lg font-bold text-white">
+                    Seu certificado está pronto para uso
+                  </h3>
+                  <p className="text-sm text-gray-300 leading-relaxed">
+                    Emitido e validado, sem pendência para você resolver depois. Pronto para operar.
+                  </p>
+                </div>
+              </StaggerItem>
+            </StaggerGroup>
           </div>
         </section>
 
@@ -417,69 +448,77 @@ export default function CertificadoDigitalPage() {
           </div>
 
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
-            <div className="max-w-3xl mb-10 sm:mb-16 space-y-4">
+            <Reveal className="max-w-3xl mb-10 sm:mb-16 space-y-4">
               <span className="inline-block text-xs font-bold uppercase tracking-widest text-brand-sky bg-brand-navy/60 px-3 py-1 rounded border border-brand-sky/30">
                 Diferencial Notum
               </span>
               <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
                 O que muda quando você emite com a Notum
               </h2>
-            </div>
+            </Reveal>
 
             {/* Grid Assimétrico: 1 col mobile, 2x2 tablet, 3 cols + destaque full-width no desktop */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6" staggerDelay={0.07}>
               {/* Item 1 */}
-              <div className="bg-brand-navy/85 rounded-xl p-6 border border-brand-sky/20 backdrop-blur-sm space-y-3">
-                <div className="w-10 h-10 rounded-lg bg-brand-sky/15 flex items-center justify-center text-brand-sky font-bold">
-                  ✓
-                </div>
-                <h4 className="font-bold text-lg text-white">Atendimento Direto</h4>
-                <p className="text-sm text-gray-300 leading-relaxed">
-                  Você fala com quem resolve, não com um script engessado de call center.
-                </p>
-              </div>
-
-              {/* Item 2 */}
-              <div className="bg-brand-navy/85 rounded-xl p-6 border border-brand-sky/20 backdrop-blur-sm space-y-3">
-                <div className="w-10 h-10 rounded-lg bg-brand-sky/15 flex items-center justify-center text-brand-sky font-bold">
-                  ✓
-                </div>
-                <h4 className="font-bold text-lg text-white">Processo Transparente</h4>
-                <p className="text-sm text-gray-300 leading-relaxed">
-                  Você sabe em que etapa está, sem &quot;aguarde o retorno indefinido&quot;.
-                </p>
-              </div>
-
-              {/* Item 3 */}
-              <div className="bg-brand-navy/85 rounded-xl p-6 border border-brand-sky/20 backdrop-blur-sm space-y-3">
-                <div className="w-10 h-10 rounded-lg bg-brand-sky/15 flex items-center justify-center text-brand-sky font-bold">
-                  ✓
-                </div>
-                <h4 className="font-bold text-lg text-white">Suporte Pós-Emissão</h4>
-                <p className="text-sm text-gray-300 leading-relaxed">
-                  Se algo precisar de ajuste ou instalação, você não vira só mais um ticket esquecido.
-                </p>
-              </div>
-
-              {/* Item 4 (Destaque Quebrando a Simetria: Full-width no Desktop sem buracos no grid) */}
-              <div className="lg:col-span-3 bg-gradient-to-r from-brand-navy to-[#182d38] rounded-xl p-6 sm:p-8 border-2 border-brand-sky/50 shadow-xl space-y-3 lg:space-y-0 flex flex-col lg:flex-row lg:items-center justify-between gap-4 lg:gap-8">
-                <div className="max-w-3xl">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-brand-sky/20 text-brand-sky text-xs font-bold uppercase tracking-wider mb-2">
-                    <Building className="w-4 h-4 flex-shrink-0" />
-                    <span>Solidez e Experiência</span>
+              <StaggerItem className="flex">
+                <div className="w-full bg-brand-navy/85 rounded-xl p-6 border border-brand-sky/20 backdrop-blur-sm space-y-3 transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-1 hover:border-brand-sky/50 hover:shadow-xl hover:shadow-black/30 motion-reduce:hover:translate-y-0">
+                  <div className="w-10 h-10 rounded-lg bg-brand-sky/15 flex items-center justify-center text-brand-sky font-bold">
+                    ✓
                   </div>
-                  <h4 className="font-bold text-xl sm:text-2xl text-white">
-                    7 anos de atuação no mercado
-                  </h4>
-                  <p className="text-sm text-gray-200 leading-relaxed mt-2">
-                    Com 7 anos de atuação no ramo, escritório físico em Mesquita (RJ) e atendimento online para todo o Brasil, a Notum entrega segurança jurídica comprovada por quem conhece o mercado corporativo.
+                  <h4 className="font-bold text-lg text-white">Atendimento Direto</h4>
+                  <p className="text-sm text-gray-300 leading-relaxed">
+                    Você fala com quem resolve, não com um script engessado de call center.
                   </p>
                 </div>
-                <div className="pt-2 lg:pt-0 text-xs font-mono text-brand-sky shrink-0">
-                  CNPJ: 02.765.891/0001-00
+              </StaggerItem>
+
+              {/* Item 2 */}
+              <StaggerItem className="flex">
+                <div className="w-full bg-brand-navy/85 rounded-xl p-6 border border-brand-sky/20 backdrop-blur-sm space-y-3 transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-1 hover:border-brand-sky/50 hover:shadow-xl hover:shadow-black/30 motion-reduce:hover:translate-y-0">
+                  <div className="w-10 h-10 rounded-lg bg-brand-sky/15 flex items-center justify-center text-brand-sky font-bold">
+                    ✓
+                  </div>
+                  <h4 className="font-bold text-lg text-white">Processo Transparente</h4>
+                  <p className="text-sm text-gray-300 leading-relaxed">
+                    Você sabe em que etapa está, sem &quot;aguarde o retorno indefinido&quot;.
+                  </p>
                 </div>
-              </div>
-            </div>
+              </StaggerItem>
+
+              {/* Item 3 */}
+              <StaggerItem className="flex">
+                <div className="w-full bg-brand-navy/85 rounded-xl p-6 border border-brand-sky/20 backdrop-blur-sm space-y-3 transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-1 hover:border-brand-sky/50 hover:shadow-xl hover:shadow-black/30 motion-reduce:hover:translate-y-0">
+                  <div className="w-10 h-10 rounded-lg bg-brand-sky/15 flex items-center justify-center text-brand-sky font-bold">
+                    ✓
+                  </div>
+                  <h4 className="font-bold text-lg text-white">Suporte Pós-Emissão</h4>
+                  <p className="text-sm text-gray-300 leading-relaxed">
+                    Se algo precisar de ajuste ou instalação, você não vira só mais um ticket esquecido.
+                  </p>
+                </div>
+              </StaggerItem>
+
+              {/* Item 4 (Destaque Quebrando a Simetria: Full-width no Desktop sem buracos no grid) */}
+              <StaggerItem className="lg:col-span-3 flex">
+                <div className="w-full bg-gradient-to-r from-brand-navy to-[#182d38] rounded-xl p-6 sm:p-8 border-2 border-brand-sky/50 shadow-xl space-y-3 lg:space-y-0 flex flex-col lg:flex-row lg:items-center justify-between gap-4 lg:gap-8 transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-1 hover:border-brand-sky/75 hover:shadow-2xl hover:shadow-black/35 motion-reduce:hover:translate-y-0">
+                  <div className="max-w-3xl">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-brand-sky/20 text-brand-sky text-xs font-bold uppercase tracking-wider mb-2">
+                      <Building className="w-4 h-4 flex-shrink-0" />
+                      <span>Solidez e Experiência</span>
+                    </div>
+                    <h4 className="font-bold text-xl sm:text-2xl text-white">
+                      7 anos de atuação no mercado
+                    </h4>
+                    <p className="text-sm text-gray-200 leading-relaxed mt-2">
+                      Com 7 anos de atuação no ramo, escritório físico em Mesquita (RJ) e atendimento online para todo o Brasil, a Notum entrega segurança jurídica comprovada por quem conhece o mercado corporativo.
+                    </p>
+                  </div>
+                  <div className="pt-2 lg:pt-0 text-xs font-mono text-brand-sky shrink-0">
+                    CNPJ: 02.765.891/0001-00
+                  </div>
+                </div>
+              </StaggerItem>
+            </StaggerGroup>
           </div>
         </section>
 
@@ -530,7 +569,7 @@ export default function CertificadoDigitalPage() {
         ========================================================= */}
         <section className="py-16 sm:py-24 lg:py-32 bg-brand-petroleum">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-10 sm:mb-16 space-y-4">
+            <Reveal className="text-center mb-10 sm:mb-16 space-y-4">
               <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-sky">
                 <HelpCircle className="w-4 h-4" />
                 <span>Elimine suas Dúvidas</span>
@@ -541,7 +580,7 @@ export default function CertificadoDigitalPage() {
               <p className="text-base text-gray-300">
                 Segurança, prazos e modalidades de atendimento.
               </p>
-            </div>
+            </Reveal>
 
             <Accordion items={lpFaqList} defaultOpenId="lp-faq-1" />
           </div>
@@ -556,7 +595,7 @@ export default function CertificadoDigitalPage() {
         >
           <NotumGeometricPattern opacity={0.15} />
 
-          <div className="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-left z-10 space-y-6">
+          <Reveal className="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-left z-10 space-y-6" y={18}>
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-navy/70 border border-brand-sky/40 text-brand-sky text-xs font-bold uppercase tracking-wider">
               <Clock className="w-4 h-4 flex-shrink-0" />
               <span>Evite o bloqueio fiscal</span>
@@ -586,7 +625,7 @@ export default function CertificadoDigitalPage() {
             <p className="text-xs text-gray-300 italic pt-1">
               Atendimento sem compromisso: você só decide depois de saber exatamente o que precisa.
             </p>
-          </div>
+          </Reveal>
         </section>
       </main>
 

@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import { Instagram, Facebook } from "lucide-react";
+import { Reveal } from "@/components/ui/motion";
 import {
   NOTUM_ADDRESS,
   NOTUM_CNPJ,
@@ -14,7 +15,7 @@ import {
 export function LPFooter() {
   return (
     <footer className="bg-[#10171b] border-t border-brand-slate/20 text-gray-400 pt-10 pb-24 sm:py-10">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-5">
+      <Reveal className="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-5" y={12} duration={0.45}>
         <div className="relative h-10 w-40 max-w-full mx-auto opacity-80 hover:opacity-100 transition-opacity">
           <Image
             src="/brand/logo/logo-horizontal-fundo-escuro.png"
@@ -72,7 +73,7 @@ export function LPFooter() {
         <p className="text-xs text-gray-500 pt-2 border-t border-brand-slate/10">
           © 2026 Notum Tecnologia e Soluções Ltda · CNPJ {NOTUM_CNPJ}. Todos os direitos reservados.
         </p>
-      </div>
+      </Reveal>
     </footer>
   );
 }

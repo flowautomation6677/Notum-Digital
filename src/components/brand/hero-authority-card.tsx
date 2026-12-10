@@ -2,6 +2,7 @@
 
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { MOTION_EASE } from "@/components/ui/motion";
 
 export function HeroAuthorityCard() {
   const prefersReducedMotion = useReducedMotion();
@@ -13,7 +14,7 @@ export function HeroAuthorityCard() {
       transition={{
         duration: prefersReducedMotion ? 0 : 0.5,
         delay: prefersReducedMotion ? 0 : 0.1,
-        ease: "easeOut",
+        ease: MOTION_EASE,
       }}
       className="relative mx-auto w-full max-w-[400px] lg:max-w-[430px]"
     >
@@ -166,7 +167,7 @@ export function HeroAuthorityCard() {
 
         {/* Destaques Numéricos Inferiores */}
         <div className="relative mt-6 sm:mt-7 pt-5 sm:pt-6 border-t border-white/10 grid grid-cols-2 gap-3 sm:gap-3.5">
-          <div className="rounded-xl bg-[#0e1922]/75 border border-white/10 px-3.5 py-3 sm:px-4 sm:py-3.5 text-left transition-colors hover:border-brand-sky/35">
+          <div className="rounded-xl bg-[#0e1922]/75 border border-white/10 px-3.5 py-3 sm:px-4 sm:py-3.5 text-left transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-brand-sky/40 hover:shadow-lg hover:shadow-black/30 motion-reduce:hover:translate-y-0">
             <span className="block text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
               7+
             </span>
@@ -174,7 +175,7 @@ export function HeroAuthorityCard() {
               Anos de atuação
             </span>
           </div>
-          <div className="rounded-xl bg-[#0e1922]/75 border border-white/10 px-3.5 py-3 sm:px-4 sm:py-3.5 text-left transition-colors hover:border-brand-sky/35">
+          <div className="rounded-xl bg-[#0e1922]/75 border border-white/10 px-3.5 py-3 sm:px-4 sm:py-3.5 text-left transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-brand-sky/40 hover:shadow-lg hover:shadow-black/30 motion-reduce:hover:translate-y-0">
             <span className="block text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
               100%
             </span>

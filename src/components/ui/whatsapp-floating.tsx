@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { MOTION_EASE } from "@/components/ui/motion";
 import { getWhatsAppLink } from "@/lib/utils";
 
 function WhatsAppLogo({ className }: { className?: string }) {
@@ -29,6 +30,7 @@ export function WhatsAppFloating({
   finalCtaElementId = "final-cta-section",
 }: WhatsAppFloatingProps) {
   const [isVisible, setIsVisible] = useState(true);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -60,10 +62,13 @@ export function WhatsAppFloating({
     <AnimatePresence>
       {isVisible && (
         <motion.div
-          initial={{ opacity: 0, y: 20, scale: 0.85 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 20, scale: 0.85 }}
-          transition={{ duration: 0.25, ease: "easeOut" }}
+          initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.92 }}
+          animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
+          exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.92 }}
+          transition={{
+            duration: prefersReducedMotion ? 0.01 : 0.28,
+            ease: MOTION_EASE,
+          }}
           className="fixed bottom-[calc(1rem_+_env(safe-area-inset-bottom,0px))] right-[calc(1rem_+_env(safe-area-inset-right,0px))] sm:bottom-[calc(1.5rem_+_env(safe-area-inset-bottom,0px))] sm:right-[calc(1.5rem_+_env(safe-area-inset-right,0px))] z-50 flex items-center max-w-[calc(100vw_-_2rem_-_env(safe-area-inset-left,0px)_-_env(safe-area-inset-right,0px))]"
         >
           <a
@@ -71,7 +76,7 @@ export function WhatsAppFloating({
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Falar conosco no WhatsApp"
-            className="group flex h-14 w-14 sm:h-auto sm:w-auto items-center justify-center sm:gap-2.5 bg-[#25D366] text-white hover:bg-[#20bd5a] active:bg-[#1da851] sm:px-5 sm:py-3.5 rounded-full shadow-2xl shadow-[#25D366]/30 border-2 border-white/20 transition-all duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#18242A] max-w-full"
+            className="group flex h-14 w-14 sm:h-auto sm:w-auto items-center justify-center sm:gap-2.5 bg-[#25D366] text-white hover:bg-[#20bd5a] active:bg-[#1da851] sm:px-5 sm:py-3.5 rounded-full shadow-2xl shadow-[#25D366]/30 border-2 border-white/20 transition-[transform,box-shadow,background-color] duration-200 ease-out hover:-translate-y-0.5 hover:scale-[1.03] hover:shadow-[0_14px_30px_-6px_rgba(37,211,102,0.45)] active:translate-y-0 active:scale-95 motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#18242A] max-w-full"
           >
             <WhatsAppLogo className="w-7 h-7 sm:w-6 sm:h-6 shrink-0 text-white" />
             <span className="hidden sm:inline whitespace-nowrap text-sm font-semibold tracking-wide text-white">

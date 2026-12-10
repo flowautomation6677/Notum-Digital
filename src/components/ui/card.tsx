@@ -23,9 +23,10 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-xl p-6 sm:p-8 transition-all duration-300 backdrop-blur-sm",
+        "rounded-xl p-6 sm:p-8 transition-[transform,box-shadow,border-color] duration-200 ease-out backdrop-blur-sm",
         variantStyles[variant],
-        glow && "hover:border-brand-sky/60 hover:shadow-lg hover:shadow-brand-sky/10",
+        glow &&
+          "hover:-translate-y-1 hover:border-brand-sky/60 hover:shadow-xl hover:shadow-brand-sky/10 motion-reduce:hover:translate-y-0",
         className
       )}
       {...props}

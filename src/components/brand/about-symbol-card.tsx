@@ -3,6 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
+import { MOTION_EASE } from "@/components/ui/motion";
 
 export function AboutSymbolCard() {
   const prefersReducedMotion = useReducedMotion();
@@ -11,8 +12,8 @@ export function AboutSymbolCard() {
     <motion.div
       initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: prefersReducedMotion ? 0 : 0.5, ease: "easeOut" }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: prefersReducedMotion ? 0 : 0.5, ease: MOTION_EASE }}
       className="relative flex items-center justify-center w-full max-w-full pb-5"
     >
       {/* Halo atmosférico suave ao redor do card */}
