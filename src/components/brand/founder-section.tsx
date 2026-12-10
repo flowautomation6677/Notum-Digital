@@ -68,11 +68,11 @@ export function FounderSection({
       id={id}
       aria-labelledby={headingId}
       className={cn(
-        "relative py-16 sm:py-24 lg:py-32 bg-brand-petroleum border-b border-brand-slate/20 overflow-hidden",
+        "relative py-20 sm:py-28 lg:py-32 bg-brand-petroleum border-b border-white/[0.08] overflow-hidden",
         className
       )}
     >
-      <TechnicalGridOverlay className="opacity-60" />
+      <TechnicalGridOverlay className="opacity-35" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
@@ -85,15 +85,13 @@ export function FounderSection({
             )}
           >
             <figure className="relative w-full max-w-[380px] lg:max-w-[420px]">
-              {/* Wrapper da foto com moldura arquitetônica deslocada */}
               <div className="relative pr-3 pb-3 sm:pr-4 sm:pb-4">
                 <div
-                  className="absolute top-3 left-3 right-0 bottom-0 sm:top-4 sm:left-4 rounded-2xl border border-brand-sky/25 bg-brand-navy/35 pointer-events-none"
+                  className="absolute top-3 left-3 right-0 bottom-0 sm:top-4 sm:left-4 rounded-xl border border-brand-sky/25 bg-brand-navy/35 pointer-events-none"
                   aria-hidden="true"
                 />
 
-                {/* Retrato Principal 3:4 */}
-                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-brand-sky/40 bg-brand-navy shadow-2xl">
+                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-brand-sky/35 bg-brand-navy shadow-2xl">
                   <Image
                     src="/images/vinicius-carpes.jpg"
                     alt="Vinicius Carpes, diretor da Notum Digital, em seu escritório"
@@ -108,13 +106,12 @@ export function FounderSection({
                 </div>
               </div>
 
-              {/* Cartão de Identificação Sobreposto */}
-              <figcaption className="relative -mt-12 ml-3 mr-1 sm:ml-6 sm:mr-2 z-10 rounded-xl bg-[#141e23]/95 border border-brand-sky/35 px-4 py-3.5 sm:px-5 sm:py-4 shadow-xl backdrop-blur-md flex items-center justify-between gap-3 sm:gap-4">
+              <figcaption className="relative -mt-12 ml-3 mr-1 sm:ml-6 sm:mr-2 z-10 rounded-lg bg-[#10191F]/95 border border-brand-sky/30 px-4 py-3.5 sm:px-5 sm:py-4 shadow-xl backdrop-blur-md flex items-center justify-between gap-3 sm:gap-4">
                 <div className="min-w-0">
-                  <span className="block text-base sm:text-lg font-extrabold tracking-tight text-white">
+                  <span className="block font-display text-base sm:text-lg font-medium tracking-[-0.015em] text-white">
                     Vinicius Carpes
                   </span>
-                  <span className="block text-xs font-semibold uppercase tracking-wider text-brand-sky mt-0.5">
+                  <span className="block font-mono-tech text-[11px] font-medium uppercase tracking-[0.14em] text-brand-sky mt-0.5">
                     Diretor · Notum Digital
                   </span>
                 </div>
@@ -139,50 +136,48 @@ export function FounderSection({
               isImageRight ? "order-2 lg:order-1" : "order-2 lg:order-2"
             )}
           >
-            <div className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-widest text-brand-sky">
-              <span className="w-6 h-px bg-brand-sky" aria-hidden="true" />
+            <div className="inline-flex items-center gap-3 font-mono-tech text-[11px] font-medium uppercase tracking-[0.22em] text-brand-sky">
+              <span className="w-8 h-px bg-brand-sky/50" aria-hidden="true" />
               <span>{eyebrow}</span>
             </div>
 
             <h2
               id={headingId}
-              className="text-2xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight text-white leading-[1.15]"
+              className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[-0.02em] text-white leading-[1.12]"
             >
               {title}
             </h2>
 
-            <p className="text-base sm:text-xl text-brand-sky font-medium leading-relaxed">
+            <p className="text-base sm:text-xl text-brand-sky/95 font-normal leading-relaxed">
               {lead}
             </p>
 
-            <div className="space-y-4 text-sm sm:text-base text-gray-300 leading-relaxed">
+            <div className="space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
               {paragraphs.map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
               ))}
             </div>
 
-            {/* Citação Editorial */}
-            <blockquote className="border-l-2 border-brand-sky pl-4 sm:pl-5 py-2 sm:py-1.5 space-y-2 bg-brand-petroleum-card/40 rounded-r-xl pr-3.5 sm:pr-4">
-              <p className="text-sm sm:text-base italic text-gray-100 leading-relaxed">
+            <blockquote className="border-l-2 border-brand-sky pl-4 sm:pl-5 py-2.5 space-y-2 bg-[#142027]/60 rounded-r-lg pr-4">
+              <p className="font-display text-base sm:text-lg italic text-slate-100 leading-relaxed">
                 &ldquo;{quote}&rdquo;
               </p>
-              <footer className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-sky">
+              <footer className="flex items-center gap-2 font-mono-tech text-[11px] font-medium uppercase tracking-[0.14em] text-brand-sky">
                 <ShieldCheck className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
                 <span>Vinicius Carpes · Notum Digital</span>
               </footer>
             </blockquote>
 
-            {/* Pilares de Liderança (layout editorial sem ícones repetidos) */}
             <StaggerGroup
-              className="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-6 border-t border-brand-slate/25"
+              className="pt-5 grid grid-cols-1 sm:grid-cols-3 gap-6 border-t border-white/[0.09]"
               staggerDelay={0.07}
               delayChildren={0.08}
             >
               {highlights.map((item, index) => (
                 <StaggerItem key={index} className="space-y-1.5" y={12} duration={0.4}>
-                  <div className="w-7 h-0.5 bg-brand-sky/70" aria-hidden="true" />
-                  <h3 className="text-sm font-bold text-white">{item.label}</h3>
-                  <p className="text-sm lg:text-xs text-gray-400 leading-relaxed">
+                  <div className="w-7 h-px bg-brand-sky/70" aria-hidden="true" />
+                  <h3 className="text-sm font-semibold text-white">{item.label}</h3>
+                  <p className="text-sm lg:text-xs text-slate-400 leading-relaxed">
                     {item.description}
                   </p>
                 </StaggerItem>

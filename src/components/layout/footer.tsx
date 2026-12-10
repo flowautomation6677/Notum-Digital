@@ -1,12 +1,26 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { MapPin, Phone, Mail, Instagram, Facebook, ShieldCheck, ArrowUpRight } from "lucide-react";
+import {
+  MapPin,
+  Phone,
+  Mail,
+  Instagram,
+  Facebook,
+  ShieldCheck,
+  ArrowUpRight,
+  ArrowUp,
+  MessageSquare,
+  ArrowRight,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/motion";
+import { NotumGeometricPattern } from "@/components/brand/geometric-pattern";
 import {
   NOTUM_ADDRESS,
   NOTUM_CNPJ,
   NOTUM_PHONE_DISPLAY,
+  NOTUM_GOOGLE_MAPS_URL,
   NOTUM_FACEBOOK_URL,
   NOTUM_INSTAGRAM_URL,
   getWhatsAppLink,
@@ -14,61 +28,187 @@ import {
 
 export function Footer() {
   return (
-    <footer className="bg-[#121a1e] border-t border-brand-slate/20 text-gray-300 pt-14 sm:pt-16 pb-24 sm:pb-12">
-      <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" y={14} duration={0.45}>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-10 sm:pb-12 border-b border-brand-slate/20">
-          {/* Coluna 1: Marca e Posicionamento (5 colunas) */}
-          <div className="md:col-span-2 lg:col-span-5 space-y-4">
-            <div className="relative h-12 w-44 sm:h-14 sm:w-52 max-w-full mb-2">
-              <Image
-                src="/brand/logo/logo-principal-fundo-escuro.png"
-                alt="Notum Tecnologia e Soluções Ltda"
-                fill
-                className="object-contain object-left"
-              />
+    <footer className="relative surface-notum-footer text-slate-300 overflow-hidden pt-16 sm:pt-20 pb-24 sm:pb-12">
+      {/* Linha luminosa fina no topo */}
+      <div className="absolute inset-x-0 top-0 notum-hairline" aria-hidden="true" />
+
+      {/* Textura sutil da marca mascarada */}
+      <NotumGeometricPattern opacity={0.04} />
+
+      {/* Marca d'água arquitetônica da lupa N */}
+      <div
+        className="absolute -right-24 bottom-8 w-80 h-80 sm:w-[440px] sm:h-[440px] opacity-[0.035] pointer-events-none select-none"
+        aria-hidden="true"
+      >
+        <Image
+          src="/brand/logo/simbolo.png"
+          alt=""
+          fill
+          className="object-contain"
+        />
+      </div>
+
+      <Reveal className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10" y={14} duration={0.45}>
+        {/* =========================================================
+            FAIXA SUPERIOR: CHAMADA DE CONTATO + CTA WHATSAPP
+        ========================================================= */}
+        <div className="pb-12 sm:pb-14 border-b border-white/[0.08] flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-10">
+          <div className="space-y-3 max-w-2xl">
+            <div className="flex items-center gap-3 font-mono-tech text-[11px] font-medium uppercase tracking-[0.22em] text-brand-sky">
+              <span className="w-6 h-px bg-brand-sky/60" aria-hidden="true" />
+              <span>Atendimento Direto</span>
             </div>
-            <p className="text-sm text-gray-400 max-w-md leading-relaxed">
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-[2.35rem] font-medium tracking-[-0.02em] text-white leading-[1.12]">
+              Fale com a equipe da Notum pelo WhatsApp
+            </h2>
+            <p className="text-sm sm:text-base text-slate-400 leading-relaxed">
+              Certificação Digital, Controle de Uso de Certificado, Atendimento Delivery e Atendimento no Exterior com atendimento técnico direto.
+            </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+            <Button
+              href={getWhatsAppLink("Olá! Gostaria de falar com o atendimento da Notum.")}
+              isExternal
+              variant="primary"
+              size="lg"
+              className="w-full sm:w-auto whitespace-nowrap"
+              leftIcon={<MessageSquare className="w-4 h-4 text-[#0C161B]" />}
+              rightIcon={<ArrowRight className="w-4 h-4" />}
+            >
+              Falar no WhatsApp
+            </Button>
+          </div>
+        </div>
+
+        {/* =========================================================
+            ÁREA PRINCIPAL: MARCA + SERVIÇOS + NAVEGAÇÃO + CONTATO
+        ========================================================= */}
+        <div className="py-12 sm:py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 border-b border-white/[0.08]">
+          {/* Coluna 1: Marca, Posicionamento e Selo de 7 Anos (4 colunas) */}
+          <div className="md:col-span-2 lg:col-span-4 space-y-5 lg:pr-4">
+            <Link href="/" className="inline-block min-h-[44px] rounded-md">
+              <div className="relative h-14 w-56 sm:h-16 sm:w-64 max-w-full">
+                <Image
+                  src="/brand/logo/logo-principal-fundo-escuro.png"
+                  alt="Notum Tecnologia e Soluções Ltda"
+                  fill
+                  sizes="(max-width: 640px) 224px, 256px"
+                  className="object-contain object-left"
+                />
+              </div>
+            </Link>
+
+            <p className="text-sm text-slate-400 max-w-sm leading-relaxed">
               Notum vem do latim e significa &quot;certificar&quot;. Unimos certificação digital, controle de uso de certificado e atendimento delivery em um único parceiro confiável para o seu negócio.
             </p>
-            <div className="flex items-center gap-2 text-xs text-brand-sky/90 font-medium pt-2">
-              <ShieldCheck className="w-4 h-4 text-brand-sky flex-shrink-0" />
-              <span>7 anos de atuação · Mesquita - RJ</span>
+
+            {/* Selo de 7 anos de atuação */}
+            <div className="inline-flex items-center gap-3 px-4 py-2.5 rounded-lg bg-[#0F1920] border border-brand-sky/25">
+              <div className="w-8 h-8 rounded-md bg-brand-sky/12 border border-brand-sky/30 flex items-center justify-center text-brand-sky shrink-0">
+                <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+              </div>
+              <div className="leading-tight">
+                <span className="block font-display text-sm font-medium text-white">
+                  7 anos de atuação
+                </span>
+                <span className="block font-mono-tech text-[10px] uppercase tracking-[0.16em] text-brand-sky/90 mt-0.5">
+                  Mesquita - RJ
+                </span>
+              </div>
             </div>
           </div>
 
-          {/* Coluna 2: Navegação Rápida (3 colunas) */}
-          <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-sm font-bold uppercase tracking-wider text-white">
-              Navegação
-            </h4>
-            <ul className="space-y-0.5 lg:space-y-2 text-sm">
+          {/* Coluna 2: Serviços (3 colunas) */}
+          <div className="lg:col-span-3 space-y-4">
+            <h3 className="font-mono-tech text-[11px] font-medium uppercase tracking-[0.2em] text-brand-sky">
+              Serviços
+            </h3>
+            <ul className="space-y-0.5 lg:space-y-2.5 text-sm">
               <li>
-                <a href="#sobre" className="inline-flex items-center min-h-[44px] lg:min-h-0 py-2 lg:py-0 hover:text-brand-sky transition-colors">
+                <Link
+                  href="/certificado-digital/"
+                  className="group inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-0 py-2 lg:py-0 text-slate-300 hover:text-white transition-colors"
+                >
+                  <span>Certificado Digital</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-brand-sky/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" />
+                </Link>
+              </li>
+              <li>
+                <a
+                  href="#servicos"
+                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-2 lg:py-0 text-slate-300 hover:text-white transition-colors"
+                >
+                  Controle de Uso de Certificado
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#atendimento-delivery"
+                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-2 lg:py-0 text-slate-300 hover:text-white transition-colors"
+                >
+                  Atendimento Delivery
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#atendimento-exterior"
+                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-2 lg:py-0 text-slate-300 hover:text-white transition-colors"
+                >
+                  Atendimento no Exterior
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Coluna 3: Navegação (2 colunas) */}
+          <div className="lg:col-span-2 space-y-4">
+            <h3 className="font-mono-tech text-[11px] font-medium uppercase tracking-[0.2em] text-brand-sky">
+              Navegação
+            </h3>
+            <ul className="space-y-0.5 lg:space-y-2.5 text-sm">
+              <li>
+                <a
+                  href="#sobre"
+                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-2 lg:py-0 text-slate-300 hover:text-white transition-colors"
+                >
                   Sobre a Notum
                 </a>
               </li>
               <li>
-                <a href="#servicos" className="inline-flex items-center min-h-[44px] lg:min-h-0 py-2 lg:py-0 hover:text-brand-sky transition-colors">
+                <a
+                  href="#servicos"
+                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-2 lg:py-0 text-slate-300 hover:text-white transition-colors"
+                >
                   Serviços Especializados
                 </a>
               </li>
               <li>
-                <a href="#diferenciais" className="inline-flex items-center min-h-[44px] lg:min-h-0 py-2 lg:py-0 hover:text-brand-sky transition-colors">
+                <a
+                  href="#diferenciais"
+                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-2 lg:py-0 text-slate-300 hover:text-white transition-colors"
+                >
                   Por que confiar na Notum
                 </a>
               </li>
               <li>
-                <a href="#avaliacoes" className="hover:text-brand-sky transition-colors inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-0 py-2 lg:py-0">
+                <a
+                  href="#avaliacoes"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-0 py-2 lg:py-0 text-slate-300 hover:text-white transition-colors"
+                >
                   <span>Avaliações no Google</span>
-                  <span className="text-amber-400 text-xs">★★★★★</span>
+                  <span className="text-amber-400 text-[11px]">★★★★★</span>
                 </a>
               </li>
               <li>
-                <a href="#faq" className="inline-flex items-center min-h-[44px] lg:min-h-0 py-2 lg:py-0 hover:text-brand-sky transition-colors">
+                <a
+                  href="#faq"
+                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-2 lg:py-0 text-slate-300 hover:text-white transition-colors"
+                >
                   Perguntas Frequentes
                 </a>
               </li>
-              <li className="pt-1">
+              <li>
                 <Link
                   href="/certificado-digital/"
                   className="group inline-flex items-center gap-1 text-brand-sky hover:underline font-medium text-sm lg:text-xs min-h-[44px] lg:min-h-0 py-2 lg:py-0"
@@ -80,72 +220,90 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Coluna 3: Contato & Localização (4 colunas) */}
-          <div className="lg:col-span-4 space-y-3">
-            <h4 className="text-sm font-bold uppercase tracking-wider text-white">
-              Atendimento & Endereço
-            </h4>
-            <ul className="space-y-1 lg:space-y-3 text-sm">
-              <li className="flex items-start gap-3 py-1.5 lg:py-0">
-                <MapPin className="w-4 h-4 text-brand-sky flex-shrink-0 mt-1" />
-                <span className="text-gray-300 text-sm leading-relaxed">
+          {/* Coluna 4: Contato (3 colunas) */}
+          <div className="lg:col-span-3 space-y-4">
+            <h3 className="font-mono-tech text-[11px] font-medium uppercase tracking-[0.2em] text-brand-sky">
+              Contato
+            </h3>
+            <ul className="space-y-1.5 lg:space-y-3.5 text-sm">
+              <li className="flex items-start gap-3 py-1 lg:py-0">
+                <MapPin className="w-4 h-4 text-brand-sky flex-shrink-0 mt-1" aria-hidden="true" />
+                <a
+                  href={NOTUM_GOOGLE_MAPS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-slate-300 hover:text-white transition-colors text-sm leading-relaxed"
+                >
                   {NOTUM_ADDRESS}
-                </span>
+                </a>
               </li>
               <li className="flex items-center gap-3">
-                <Phone className="w-4 h-4 text-brand-sky flex-shrink-0" />
+                <Phone className="w-4 h-4 text-brand-sky flex-shrink-0" aria-hidden="true" />
                 <a
                   href={getWhatsAppLink("Olá! Gostaria de falar com o atendimento da Notum.")}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-2 lg:py-0 text-gray-300 hover:text-brand-sky transition-colors text-sm"
+                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-2 lg:py-0 text-slate-200 hover:text-brand-sky transition-colors font-medium"
                 >
                   {NOTUM_PHONE_DISPLAY} (WhatsApp)
                 </a>
               </li>
               <li className="flex items-center gap-3">
-                <Mail className="w-4 h-4 text-brand-sky flex-shrink-0" />
+                <Mail className="w-4 h-4 text-brand-sky flex-shrink-0" aria-hidden="true" />
                 <a
                   href="mailto:contato@notumtecnologia.com.br"
-                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-2 lg:py-0 text-gray-300 hover:text-brand-sky transition-colors text-sm break-all sm:break-normal"
+                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-2 lg:py-0 text-slate-300 hover:text-brand-sky transition-colors break-all sm:break-normal"
                 >
                   contato@notumtecnologia.com.br
                 </a>
               </li>
-              <li className="flex items-center gap-3 lg:pt-1">
-                <Instagram className="w-4 h-4 text-brand-sky flex-shrink-0" />
-                <a
-                  href={NOTUM_INSTAGRAM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-2 lg:py-0 text-gray-300 hover:text-brand-sky transition-colors text-sm"
-                >
-                  @notumdigital (Instagram)
-                </a>
-              </li>
-              <li className="flex items-center gap-3">
-                <Facebook className="w-4 h-4 text-brand-sky flex-shrink-0" />
-                <a
-                  href={NOTUM_FACEBOOK_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-2 lg:py-0 text-gray-300 hover:text-brand-sky transition-colors text-sm"
-                >
-                  Notum Digital no Facebook
-                </a>
-              </li>
             </ul>
+
+            {/* Redes Sociais */}
+            <div className="pt-2 flex flex-wrap items-center gap-2.5">
+              <a
+                href={NOTUM_INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 min-h-[44px] lg:min-h-[38px] px-3.5 py-2 rounded-lg bg-white/[0.03] border border-white/[0.1] hover:border-brand-sky/45 hover:bg-brand-sky/[0.08] text-xs font-medium text-slate-200 hover:text-white transition-colors"
+              >
+                <Instagram className="w-3.5 h-3.5 text-brand-sky shrink-0" aria-hidden="true" />
+                <span>@notumdigital</span>
+              </a>
+              <a
+                href={NOTUM_FACEBOOK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 min-h-[44px] lg:min-h-[38px] px-3.5 py-2 rounded-lg bg-white/[0.03] border border-white/[0.1] hover:border-brand-sky/45 hover:bg-brand-sky/[0.08] text-xs font-medium text-slate-200 hover:text-white transition-colors"
+              >
+                <Facebook className="w-3.5 h-3.5 text-brand-sky shrink-0" aria-hidden="true" />
+                <span>Facebook</span>
+              </a>
+            </div>
           </div>
         </div>
 
-        {/* Rodapé Legal */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500 text-center sm:text-left">
-          <p>
-            © 2026 Notum Tecnologia e Soluções Ltda · CNPJ {NOTUM_CNPJ}. Todos os direitos reservados.
-          </p>
-          <p className="text-gray-600">
-            Certificação Digital, Controle de Uso e Atendimento Delivery
-          </p>
+        {/* =========================================================
+            BARRA INFERIOR: CNPJ, ENDEREÇO, DIREITOS E VOLTAR AO TOPO
+        ========================================================= */}
+        <div className="pt-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5 text-xs text-slate-400">
+          <div className="space-y-1.5 text-left">
+            <p className="text-slate-300">
+              © 2026 Notum Tecnologia e Soluções Ltda ·{" "}
+              <span className="font-mono-tech text-slate-200">CNPJ {NOTUM_CNPJ}</span>. Todos os direitos reservados.
+            </p>
+            <p className="text-slate-500 leading-relaxed">
+              {NOTUM_ADDRESS}
+            </p>
+          </div>
+
+          <a
+            href="#top"
+            className="group inline-flex items-center justify-center sm:justify-start gap-2 self-start lg:self-auto min-h-[44px] lg:min-h-[38px] px-4 py-2 rounded-lg border border-white/[0.1] bg-white/[0.02] hover:border-brand-sky/45 hover:bg-brand-sky/[0.08] font-mono-tech text-[11px] uppercase tracking-[0.14em] text-slate-300 hover:text-brand-sky transition-colors shrink-0"
+          >
+            <span>Voltar ao topo</span>
+            <ArrowUp className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 motion-reduce:group-hover:translate-y-0" aria-hidden="true" />
+          </a>
         </div>
       </Reveal>
     </footer>

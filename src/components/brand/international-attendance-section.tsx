@@ -2,7 +2,6 @@ import React from "react";
 import { Globe, MapPin, Users, MessageSquare, ArrowRight, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/ui/motion";
-import { TechnicalGridOverlay } from "@/components/brand/geometric-pattern";
 import { cn, getWhatsAppLink } from "@/lib/utils";
 
 export interface InternationalCountry {
@@ -46,99 +45,77 @@ export function InternationalAttendanceSection({
       id={id}
       aria-labelledby={headingId}
       className={cn(
-        "relative py-16 sm:py-24 lg:py-28 bg-gradient-to-b from-[#111921] via-brand-petroleum to-[#111921] border-b border-brand-slate/20 overflow-hidden",
+        "relative py-20 sm:py-28 lg:py-32 bg-[#121C22] border-b border-white/[0.08] overflow-hidden",
         className
       )}
     >
-      <TechnicalGridOverlay className="opacity-45" />
-      <div
-        className="absolute top-0 right-1/4 w-full max-w-[540px] h-[280px] bg-brand-sky/5 rounded-full blur-3xl pointer-events-none"
-        aria-hidden="true"
-      />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10 space-y-10 sm:space-y-12">
-        {/* Cabeçalho + Destaques Numéricos */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10 space-y-12 sm:space-y-14">
+        {/* Cabeçalho + Quadro Editorial de Métricas */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
           <Reveal className="lg:col-span-7 space-y-4 text-left">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-navy/80 border border-brand-sky/30 text-brand-sky text-xs font-semibold uppercase tracking-wider">
+            <div className="flex items-center gap-3 font-mono-tech text-[11px] font-medium uppercase tracking-[0.22em] text-brand-sky">
+              <span>05</span>
+              <span className="w-8 h-px bg-brand-sky/45" aria-hidden="true" />
               <Globe className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>Presença Internacional</span>
             </div>
 
             <h2
               id={headingId}
-              className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight"
+              className="font-display text-3xl sm:text-4xl lg:text-[3rem] font-semibold tracking-[-0.02em] text-white leading-[1.1]"
             >
               Atendimento no Exterior
             </h2>
 
-            <p className="text-base sm:text-lg text-gray-300 leading-relaxed max-w-2xl">
+            <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
               Mora ou está fora do Brasil? A Notum realiza atendimentos presenciais em diversos países com nossa rede de parceiros locais, mantendo o mesmo padrão de segurança e suporte direto.
             </p>
           </Reveal>
 
-          {/* Cards de Números em Destaque */}
-          <StaggerGroup
-            className="lg:col-span-5 grid grid-cols-2 gap-4"
-            staggerDelay={0.08}
-            delayChildren={0.05}
-          >
-            <StaggerItem className="flex">
-              <div className="relative w-full overflow-hidden rounded-2xl bg-gradient-to-b from-white/[0.07] to-brand-petroleum-card/95 border border-brand-sky/35 p-4 sm:p-5 shadow-xl backdrop-blur-md transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-1 hover:border-brand-sky/60 motion-reduce:hover:translate-y-0">
-                <div
-                  className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-brand-sky/45 to-transparent pointer-events-none"
-                  aria-hidden="true"
-                />
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-brand-sky">
+          {/* Quadro Editorial Unificado de Números */}
+          <Reveal delay={0.08} className="lg:col-span-5">
+            <div className="grid grid-cols-2 divide-x divide-white/[0.1] rounded-xl bg-[#0D151B] border border-white/[0.1] overflow-hidden">
+              <div className="p-5 sm:p-6 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-display text-4xl sm:text-[2.75rem] font-medium tabular-nums tracking-[-0.03em] text-brand-sky leading-none">
                     +15
                   </span>
-                  <div className="w-9 h-9 rounded-lg bg-brand-sky/15 border border-brand-sky/30 flex items-center justify-center text-brand-sky shrink-0">
-                    <Globe className="w-4 h-4" aria-hidden="true" />
-                  </div>
+                  <Globe className="w-4 h-4 text-slate-500 shrink-0" aria-hidden="true" />
                 </div>
-                <p className="text-sm font-bold text-white leading-snug">
+                <p className="text-sm font-semibold text-white leading-snug pt-1">
                   Mais de 15 países
                 </p>
-                <p className="text-xs text-gray-400 mt-1 leading-relaxed">
+                <p className="text-xs text-slate-400 leading-relaxed">
                   Atendimento presencial fora do Brasil
                 </p>
               </div>
-            </StaggerItem>
 
-            <StaggerItem className="flex">
-              <div className="relative w-full overflow-hidden rounded-2xl bg-gradient-to-b from-white/[0.07] to-brand-petroleum-card/95 border border-brand-sky/35 p-4 sm:p-5 shadow-xl backdrop-blur-md transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-1 hover:border-brand-sky/60 motion-reduce:hover:translate-y-0">
-                <div
-                  className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-brand-sky/45 to-transparent pointer-events-none"
-                  aria-hidden="true"
-                />
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-brand-sky">
+              <div className="p-5 sm:p-6 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-display text-4xl sm:text-[2.75rem] font-medium tabular-nums tracking-[-0.03em] text-white leading-none">
                     +35
                   </span>
-                  <div className="w-9 h-9 rounded-lg bg-brand-sky/15 border border-brand-sky/30 flex items-center justify-center text-brand-sky shrink-0">
-                    <Users className="w-4 h-4" aria-hidden="true" />
-                  </div>
+                  <Users className="w-4 h-4 text-slate-500 shrink-0" aria-hidden="true" />
                 </div>
-                <p className="text-sm font-bold text-white leading-snug">
+                <p className="text-sm font-semibold text-white leading-snug pt-1">
                   Mais de 35 parceiros
                 </p>
-                <p className="text-xs text-gray-400 mt-1 leading-relaxed">
+                <p className="text-xs text-slate-400 leading-relaxed">
                   Parceiros locais para atendimento presencial
                 </p>
               </div>
-            </StaggerItem>
-          </StaggerGroup>
+            </div>
+          </Reveal>
         </div>
 
-        {/* Lista dos 15 Países Atendidos */}
-        <div className="space-y-4">
+        {/* Matriz Técnica dos 15 Países Atendidos */}
+        <div className="space-y-5">
           <Reveal delay={0.04} y={12}>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-xs font-bold uppercase tracking-widest text-brand-sky">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/[0.08]">
+              <h3 className="font-mono-tech text-[11px] font-medium uppercase tracking-[0.2em] text-brand-sky">
                 Países com atendimento presencial
               </h3>
-              <span className="inline-flex items-center gap-1.5 text-xs text-gray-300">
+              <span className="inline-flex items-center gap-1.5 text-xs text-slate-300">
                 <CheckCircle2 className="w-3.5 h-3.5 text-brand-sky shrink-0" aria-hidden="true" />
                 <span>Presencial com parceiros locais</span>
               </span>
@@ -146,20 +123,20 @@ export function InternationalAttendanceSection({
           </Reveal>
 
           <StaggerGroup
-            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-3.5"
-            staggerDelay={0.03}
-            delayChildren={0.04}
+            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3"
+            staggerDelay={0.025}
+            delayChildren={0.03}
           >
             {INTERNATIONAL_COUNTRIES.map((country) => (
-              <StaggerItem key={country.code} className="flex" y={12} duration={0.35}>
-                <div className="w-full flex flex-col justify-between gap-2.5 p-3.5 sm:p-4 rounded-xl bg-brand-petroleum-card/90 border border-brand-slate/30 shadow-md transition-[transform,box-shadow,border-color,background-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-brand-sky/50 hover:bg-[#22343d] hover:shadow-lg hover:shadow-black/25 motion-reduce:hover:translate-y-0">
+              <StaggerItem key={country.code} className="flex" y={10} duration={0.32}>
+                <div className="group relative w-full flex flex-col justify-between gap-2.5 p-3.5 sm:p-4 rounded-lg bg-[#16222A]/85 border border-white/[0.08] border-l-2 border-l-white/[0.12] transition-[border-color,background-color] duration-200 ease-out hover:border-white/[0.16] hover:border-l-brand-sky hover:bg-[#1A2832]">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-brand-navy border border-brand-sky/35 text-brand-sky text-xs font-mono font-bold tracking-wider">
+                    <span className="font-mono-tech text-[11px] font-semibold tracking-[0.14em] text-brand-sky">
                       {country.code}
                     </span>
-                    <MapPin className="w-3.5 h-3.5 text-brand-sky/60 shrink-0" aria-hidden="true" />
+                    <MapPin className="w-3.5 h-3.5 text-slate-500 group-hover:text-brand-sky/75 transition-colors shrink-0" aria-hidden="true" />
                   </div>
-                  <span className="text-sm font-semibold text-white leading-snug">
+                  <span className="text-sm font-medium text-white leading-snug">
                     {country.name}
                   </span>
                 </div>
@@ -170,12 +147,12 @@ export function InternationalAttendanceSection({
 
         {/* Faixa CTA WhatsApp */}
         <Reveal delay={0.06} y={14}>
-          <div className="rounded-2xl bg-gradient-to-r from-brand-navy/95 to-brand-petroleum-card/95 border border-brand-sky/35 p-5 sm:p-7 shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
+          <div className="rounded-xl bg-[#131C26] border border-brand-sky/25 p-6 sm:p-8 shadow-[0_24px_50px_-24px_rgba(0,0,0,0.75)] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             <div className="space-y-1.5 max-w-2xl">
-              <h3 className="text-lg sm:text-xl font-bold text-white">
+              <h3 className="font-display text-xl sm:text-2xl font-medium tracking-[-0.015em] text-white">
                 Precisa de atendimento presencial fora do Brasil?
               </h3>
-              <p className="text-sm text-gray-300 leading-relaxed">
+              <p className="text-sm text-slate-300 leading-relaxed">
                 Fale no WhatsApp com a Notum para consultar cidades atendidas e agendar diretamente com um parceiro local.
               </p>
             </div>
@@ -186,7 +163,7 @@ export function InternationalAttendanceSection({
               variant="primary"
               size="lg"
               className="w-full sm:w-auto shrink-0"
-              leftIcon={<MessageSquare className="w-4 h-4 text-brand-petroleum" />}
+              leftIcon={<MessageSquare className="w-4 h-4 text-[#0C161B]" />}
               rightIcon={<ArrowRight className="w-4 h-4" />}
             >
               Falar sobre atendimento no exterior

@@ -14,10 +14,10 @@ export function Card({
   ...props
 }: CardProps) {
   const variantStyles = {
-    petroleum: "bg-brand-petroleum-card/90 border border-brand-slate/30 text-white",
-    navy: "bg-brand-navy-card/90 border border-brand-sky/20 text-white",
-    gradient: "bg-gradient-brand text-white border border-brand-sky/40",
-    outline: "bg-transparent border border-brand-slate/40 text-white",
+    petroleum: "bg-[#152027]/90 border border-white/[0.09] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]",
+    navy: "bg-[#15172E]/90 border border-brand-sky/20 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]",
+    gradient: "surface-notum-band text-white border border-brand-sky/30",
+    outline: "bg-transparent border border-white/[0.12] text-white",
   };
 
   return (
@@ -26,7 +26,7 @@ export function Card({
         "rounded-xl p-6 sm:p-8 transition-[transform,box-shadow,border-color] duration-200 ease-out backdrop-blur-sm",
         variantStyles[variant],
         glow &&
-          "hover:-translate-y-1 hover:border-brand-sky/60 hover:shadow-xl hover:shadow-brand-sky/10 motion-reduce:hover:translate-y-0",
+          "hover:-translate-y-0.5 hover:border-brand-sky/45 hover:shadow-[0_20px_42px_-20px_rgba(0,0,0,0.75)] motion-reduce:hover:translate-y-0",
         className
       )}
       {...props}
@@ -55,7 +55,7 @@ export function CardTitle({
 }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3
-      className={cn("text-xl font-bold tracking-tight text-white", className)}
+      className={cn("font-display text-xl font-medium tracking-[-0.015em] text-white", className)}
       {...props}
     >
       {children}
@@ -70,7 +70,7 @@ export function CardDescription({
 }: React.HTMLAttributes<HTMLParagraphElement>) {
   return (
     <p
-      className={cn("text-sm text-gray-300 leading-relaxed", className)}
+      className={cn("text-sm text-slate-300 leading-relaxed", className)}
       {...props}
     >
       {children}

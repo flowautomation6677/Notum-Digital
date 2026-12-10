@@ -30,26 +30,26 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const baseStyles =
-      "inline-flex items-center justify-center text-center max-w-full font-semibold tracking-wide transition-[transform,box-shadow,background-color,border-color,color] duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky focus-visible:ring-offset-2 focus-visible:ring-offset-brand-petroleum disabled:pointer-events-none disabled:opacity-50 select-none group";
+      "relative inline-flex items-center justify-center text-center max-w-full font-semibold tracking-[0.01em] transition-[transform,box-shadow,background-color,border-color,color] duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky focus-visible:ring-offset-2 focus-visible:ring-offset-brand-petroleum disabled:pointer-events-none disabled:opacity-50 select-none group";
 
     const sizeStyles = {
-      sm: "text-xs px-3.5 py-2 min-h-[44px] lg:min-h-0 rounded-md gap-1.5",
-      md: "text-sm px-5 py-2.5 min-h-[44px] lg:min-h-0 rounded-lg gap-2",
-      lg: "text-sm sm:text-base px-5 sm:px-7 py-3.5 min-h-[48px] lg:min-h-0 rounded-lg gap-2.5 shadow-lg",
-      xl: "text-base sm:text-lg px-5 sm:px-8 py-3.5 sm:py-4 min-h-[48px] lg:min-h-0 rounded-xl gap-2.5 sm:gap-3 shadow-xl font-bold",
+      sm: "text-xs px-4 py-2 min-h-[44px] lg:min-h-[38px] rounded-lg gap-1.5",
+      md: "text-sm px-5 py-2.5 min-h-[44px] lg:min-h-[42px] rounded-lg gap-2",
+      lg: "text-sm sm:text-[15px] px-6 sm:px-7 py-3.5 min-h-[48px] rounded-lg gap-2.5",
+      xl: "text-base sm:text-[17px] px-6 sm:px-8 py-4 min-h-[52px] rounded-xl gap-3 font-bold",
     };
 
     const variantStyles = {
       primary:
-        "bg-brand-sky text-brand-petroleum hover:bg-[#9de0fa] active:bg-[#72b8d4] shadow-md shadow-brand-sky/20 hover:shadow-lg hover:shadow-brand-sky/35 border border-brand-sky/40",
+        "bg-brand-sky text-[#0C161B] hover:bg-[#9CE0FA] active:bg-[#73BAD7] border border-[#C7EEFD]/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_12px_28px_-10px_rgba(135,206,235,0.45)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_16px_34px_-10px_rgba(135,206,235,0.6)]",
       secondary:
-        "bg-brand-petroleum-card text-brand-white border border-brand-slate/30 hover:border-brand-sky/50 hover:bg-[#253842] hover:shadow-lg hover:shadow-black/25 active:bg-[#1b2b33]",
+        "bg-[#162229]/90 text-white border border-white/[0.14] hover:border-brand-sky/55 hover:bg-[#1C2C35] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_10px_24px_-14px_rgba(0,0,0,0.65)] active:bg-[#131E24]",
       outline:
-        "bg-transparent text-brand-sky border-2 border-brand-sky/70 hover:bg-brand-sky/10 hover:shadow-md hover:shadow-brand-sky/15 active:bg-brand-sky/20",
+        "bg-transparent text-brand-sky border border-brand-sky/55 hover:border-brand-sky hover:bg-brand-sky/10 hover:shadow-[0_10px_24px_-12px_rgba(135,206,235,0.3)] active:bg-brand-sky/15",
       navy:
-        "bg-brand-navy text-brand-white border border-brand-sky/30 hover:border-brand-sky/70 hover:bg-[#212347] hover:shadow-lg hover:shadow-brand-sky/15",
+        "bg-[#15172E] text-white border border-brand-sky/30 hover:border-brand-sky/65 hover:bg-[#1C1F3E] shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_12px_26px_-14px_rgba(0,0,0,0.7)]",
       ghost:
-        "bg-transparent text-gray-300 hover:text-brand-white hover:bg-brand-slate/20 hover:translate-y-0",
+        "bg-transparent text-slate-300 hover:text-white hover:bg-white/[0.06] hover:translate-y-0",
     };
 
     const combinedClassName = cn(
@@ -70,7 +70,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           {leftIcon && <span className="flex-shrink-0">{leftIcon}</span>}
           <span>{children}</span>
           {rightIcon && (
-            <span className="flex-shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-0.5 motion-reduce:group-hover:translate-x-0">
+            <span className="flex-shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0">
               {rightIcon}
             </span>
           )}
@@ -83,7 +83,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         {leftIcon && <span className="flex-shrink-0">{leftIcon}</span>}
         <span>{children}</span>
         {rightIcon && (
-          <span className="flex-shrink-0 transition-transform duration-200 group-hover:translate-x-0.5">
+          <span className="flex-shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0">
             {rightIcon}
           </span>
         )}
