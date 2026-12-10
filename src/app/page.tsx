@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ShieldCheck,
-  Wrench,
-  Cpu,
+  KeyRound,
+  Truck,
   CheckCircle2,
   Lock,
   Search,
@@ -277,80 +277,80 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Pilar 2: Assistência Técnica */}
+              {/* Pilar 2: Controle de Uso de Certificado */}
               <div className="lg:col-span-1 flex flex-col rounded-2xl bg-brand-petroleum-card p-8 border border-brand-slate/30 shadow-lg justify-between hover:border-brand-slate/60 transition-all">
                 <div className="space-y-6">
                   <div className="w-14 h-14 rounded-xl bg-brand-navy border border-brand-slate/40 flex items-center justify-center text-brand-sky">
-                    <Wrench className="w-7 h-7" />
+                    <KeyRound className="w-7 h-7" />
                   </div>
                   <div>
                     <h3 className="text-2xl font-bold text-white mb-3">
-                      Assistência Técnica
+                      Controle de Uso de Certificado
                     </h3>
                     <p className="text-sm text-gray-300 leading-relaxed">
-                      Suporte técnico especializado para equipamentos e sistemas da sua empresa, com diagnóstico transparente e prazo combinado.
+                      Hoje você tem controle de quem utiliza seu certificado digital?
                     </p>
                   </div>
                   <ul className="space-y-2.5 text-xs text-gray-300 pt-2 border-t border-brand-slate/20">
                     <li className="flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4 text-brand-sky flex-shrink-0" />
-                      <span>Manutenção preventiva e corretiva</span>
+                      <span>Saiba quem usa e quando seu certificado é utilizado</span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4 text-brand-sky flex-shrink-0" />
-                      <span>Diagnóstico claro, sem termos técnicos confusos</span>
+                      <span>Registro de uso e segurança sem perder o controle</span>
                     </li>
                   </ul>
                 </div>
 
                 <div className="pt-8">
                   <Button
-                    href={getWhatsAppLink("Olá! Gostaria de solicitar suporte ou assistência técnica para minha empresa.")}
+                    href={getWhatsAppLink("Olá! Gostaria de saber mais sobre o Controle de Uso de Certificado da Notum.")}
                     isExternal
                     variant="secondary"
                     size="md"
                     className="w-full justify-center"
                   >
-                    Solicitar suporte
+                    Controlar meu certificado
                   </Button>
                 </div>
               </div>
 
-              {/* Pilar 3: Produtos de Tecnologia */}
+              {/* Pilar 3: Atendimento Delivery */}
               <div className="lg:col-span-1 flex flex-col rounded-2xl bg-brand-petroleum-card p-8 border border-brand-slate/30 shadow-lg justify-between hover:border-brand-slate/60 transition-all">
                 <div className="space-y-6">
                   <div className="w-14 h-14 rounded-xl bg-brand-navy border border-brand-slate/40 flex items-center justify-center text-brand-sky">
-                    <Cpu className="w-7 h-7" />
+                    <Truck className="w-7 h-7" />
                   </div>
                   <div>
                     <h3 className="text-2xl font-bold text-white mb-3">
-                      Produtos de Tecnologia
+                      Atendimento Delivery
                     </h3>
                     <p className="text-sm text-gray-300 leading-relaxed">
-                      Equipamentos e soluções tecnológicas selecionadas para o seu negócio, garantindo desempenho e procedência.
+                      A Notum vai até você. Atendemos onde você estiver, sem precisar se deslocar até nossa loja ou escritório.
                     </p>
                   </div>
                   <ul className="space-y-2.5 text-xs text-gray-300 pt-2 border-t border-brand-slate/20">
                     <li className="flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4 text-brand-sky flex-shrink-0" />
-                      <span>Hardware, suprimentos e soluções homologadas</span>
+                      <span>Atendimento no endereço da sua empresa ou residência</span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4 text-brand-sky flex-shrink-0" />
-                      <span>Consultoria na escolha certa para sua demanda</span>
+                      <span>Agilidade e comodidade sem interromper sua rotina</span>
                     </li>
                   </ul>
                 </div>
 
                 <div className="pt-8">
                   <Button
-                    href={getWhatsAppLink("Olá! Gostaria de conhecer o catálogo de produtos de tecnologia da Notum.")}
+                    href={getWhatsAppLink("Olá! Gostaria de agendar o Atendimento Delivery da Notum.")}
                     isExternal
                     variant="secondary"
                     size="md"
                     className="w-full justify-center"
                   >
-                    Ver produtos
+                    Agendar delivery
                   </Button>
                 </div>
               </div>
