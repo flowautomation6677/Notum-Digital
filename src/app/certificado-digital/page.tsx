@@ -24,6 +24,7 @@ import { HeroEntrance, HeroItem, Reveal, StaggerGroup, StaggerItem } from "@/com
 import { NotumGeometricPattern, TechnicalGridOverlay } from "@/components/brand/geometric-pattern";
 import { GoogleReviewsSection } from "@/components/brand/google-reviews-section";
 import { FounderSection } from "@/components/brand/founder-section";
+import { InternationalAttendanceSection } from "@/components/brand/international-attendance-section";
 import { getWhatsAppLink } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -552,6 +553,14 @@ export default function CertificadoDigitalPage() {
           ]}
           ctaLabel="Falar com a equipe da Notum"
           whatsappMessage="Olá! Vi a página de Certificado Digital da Notum Digital e gostaria de falar com a equipe do Vinicius Carpes."
+        />
+
+        {/* =========================================================
+            5.5. ATENDIMENTO NO EXTERIOR
+        ========================================================= */}
+        <InternationalAttendanceSection
+          id="atendimento-exterior"
+          whatsappMessage="Olá! Vi a página de Certificado Digital da Notum e gostaria de falar sobre o atendimento presencial no exterior."
         />
 
         {/* =========================================================

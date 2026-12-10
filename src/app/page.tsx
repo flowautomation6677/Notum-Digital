@@ -24,7 +24,7 @@ import { WhatsAppFloating } from "@/components/ui/whatsapp-floating";
 import { HeroEntrance, HeroItem, Reveal, StaggerGroup, StaggerItem } from "@/components/ui/motion";
 import { NotumGeometricPattern, TechnicalGridOverlay } from "@/components/brand/geometric-pattern";
 import { GoogleReviewsSection } from "@/components/brand/google-reviews-section";
-import { FounderSection } from "@/components/brand/founder-section";
+import { InternationalAttendanceSection } from "@/components/brand/international-attendance-section";
 import { HeroAuthorityCard } from "@/components/brand/hero-authority-card";
 import { AboutSymbolCard } from "@/components/brand/about-symbol-card";
 import { getWhatsAppLink } from "@/lib/utils";
@@ -461,35 +461,11 @@ export default function HomePage() {
         </section>
 
         {/* =========================================================
-            5. QUEM ESTÁ À FRENTE (VINICIUS CARPES)
+            5. ATENDIMENTO NO EXTERIOR
         ========================================================= */}
-        <FounderSection
-          id="lideranca"
-          imageLayout="right"
-          eyebrow="Liderança & Atendimento"
-          title="Quem está à frente da Notum Digital"
-          lead="Sob a direção de Vinicius Carpes, a Notum une rigor técnico e atendimento próximo, da certificação digital ao controle de uso e atendimento delivery."
-          paragraphs={[
-            "Certificação digital exige confiança. Quando um certificado vence, você precisa controlar quem o utiliza ou quer atendimento delivery sem parar a rotina, ninguém quer perder horas repetindo o mesmo problema para atendentes diferentes.",
-            "À frente da Notum Digital, Vinicius Carpes atua há 7 anos no ramo mantendo um padrão simples e raro no setor: atendimento direto, processos transparentes e compromisso real com prazos. Com escritório físico em Mesquita (RJ), atendimento delivery e online para todo o Brasil, você sabe exatamente com quem está falando e quem responde pelo resultado.",
-          ]}
-          quote="Tecnologia precisa trabalhar a favor do seu negócio. Nosso compromisso é entregar segurança, clareza e um atendimento em que você pode confiar de verdade."
-          highlights={[
-            {
-              label: "Atendimento direto",
-              description: "Contato objetivo com quem entende da parte técnica e resolve.",
-            },
-            {
-              label: "Visão integrada",
-              description: "Certificação digital, controle de uso e atendimento delivery no mesmo lugar.",
-            },
-            {
-              label: "Todo o Brasil",
-              description: "Atendimento online em todo o país e escritório físico em Mesquita (RJ).",
-            },
-          ]}
-          ctaLabel="Falar com a equipe da Notum"
-          whatsappMessage="Olá! Vim pelo site da Notum Digital e gostaria de atendimento com a equipe do Vinicius Carpes."
+        <InternationalAttendanceSection
+          id="atendimento-exterior"
+          whatsappMessage="Olá! Vim pelo site da Notum e gostaria de falar sobre o atendimento presencial no exterior."
         />
 
         {/* =========================================================
