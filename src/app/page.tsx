@@ -50,9 +50,9 @@ export default function HomePage() {
     },
     {
       id: 4,
-      question: "A Notum atende assistência técnica fora do horário comercial?",
+      question: "Como funcionam o Controle de Uso de Certificado e o Atendimento Delivery?",
       answer:
-        "Para contratos de suporte corporativo e emergências em sistemas críticos, disponibilizamos canais de acionamento dedicados para que sua operação não sofra interrupções prolongadas.",
+        "Com o Controle de Uso de Certificado, você acompanha quem utiliza seu certificado digital e quando ele é acionado, garantindo mais segurança. Já no Atendimento Delivery, nossa equipe vai até a sua empresa ou residência, sem você precisar se deslocar.",
     },
   ];
 
@@ -95,7 +95,7 @@ export default function HomePage() {
 
                 {/* Subtítulo Parágrafo */}
                 <p className="text-base sm:text-lg text-gray-300 max-w-xl leading-relaxed">
-                  A Notum Tecnologia une produtos, assistência técnica e certificação digital em um único parceiro confiável para empresas que não podem errar.
+                  A Notum Tecnologia une certificação digital, controle de uso de certificado e atendimento delivery em um único parceiro confiável para empresas que não podem errar.
                 </p>
 
                 {/* Ações de Conversão */}
@@ -173,11 +173,11 @@ export default function HomePage() {
                 </h2>
 
                 <p className="text-lg sm:text-xl text-brand-sky font-medium leading-relaxed">
-                  Notum vem do latim e significa &quot;certificar&quot;. É a base de tudo o que fazemos: garantir confiabilidade e autenticidade em cada produto, atendimento e certificado que entregamos.
+                  Notum vem do latim e significa &quot;certificar&quot;. É a base de tudo o que fazemos: garantir confiabilidade, controle e autenticidade em cada certificado e atendimento que entregamos.
                 </p>
 
                 <p className="text-base text-gray-300 leading-relaxed">
-                  Do suporte técnico do dia a dia à emissão de certificados digitais que sua empresa não pode ficar sem, a Notum existe para eliminar a insegurança da tecnologia no seu negócio. Com 7 anos de atuação no ramo, escritório em Mesquita (RJ) e atendimento para todo o Brasil.
+                  Da emissão de certificados digitais ao controle de uso e atendimento delivery onde você estiver, a Notum existe para trazer segurança e praticidade ao dia a dia do seu negócio. Com 7 anos de atuação no ramo, escritório em Mesquita (RJ) e atendimento para todo o Brasil.
                 </p>
 
                 <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -191,7 +191,7 @@ export default function HomePage() {
                       <span>Sede Própria no RJ</span>
                     </h3>
                     <p className="text-xs text-gray-300/85 leading-relaxed">
-                      Localizada em Mesquita (RJ), com atendimento presencial e suporte online para empresas de todo o Brasil.
+                      Localizada em Mesquita (RJ), com atendimento presencial, delivery e online para empresas de todo o Brasil.
                     </p>
                   </div>
 
@@ -205,7 +205,7 @@ export default function HomePage() {
                       <span>7 Anos de Atuação</span>
                     </h3>
                     <p className="text-xs text-gray-300/85 leading-relaxed">
-                      7+ anos de experiência com solidez, compromisso ético e suporte sem rodeios.
+                      7+ anos de experiência com solidez, compromisso ético e atendimento sem rodeios.
                     </p>
                   </div>
                 </div>
@@ -415,7 +415,7 @@ export default function HomePage() {
                 <div className="text-brand-sky font-bold text-2xl">03</div>
                 <h4 className="font-bold text-lg text-white">Parceiro Único</h4>
                 <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
-                  Um único parceiro para tecnologia, suporte e certificação: menos fornecedores e faturas para gerenciar.
+                  Um único parceiro para emissão, controle de uso de certificado e atendimento delivery: menos burocracia e mais segurança.
                 </p>
               </div>
 
@@ -439,10 +439,10 @@ export default function HomePage() {
           imageLayout="right"
           eyebrow="Liderança & Atendimento"
           title="Quem está à frente da Notum Digital"
-          lead="Sob a direção de Vinicius Carpes, a Notum une rigor técnico e atendimento próximo, da certificação digital à assistência técnica e soluções em TI."
+          lead="Sob a direção de Vinicius Carpes, a Notum une rigor técnico e atendimento próximo, da certificação digital ao controle de uso e atendimento delivery."
           paragraphs={[
-            "Tecnologia corporativa exige confiança. Quando um certificado vence, um equipamento para ou sua empresa precisa estruturar a operação, ninguém quer perder horas repetindo o mesmo problema para atendentes diferentes.",
-            "À frente da Notum Digital, Vinicius Carpes atua há 7 anos no ramo mantendo um padrão simples e raro no setor: atendimento técnico direto, diagnóstico transparente e compromisso real com prazos. Com escritório físico em Mesquita (RJ) e atendimento para todo o Brasil, você sabe exatamente com quem está falando e quem responde pelo resultado.",
+            "Certificação digital exige confiança. Quando um certificado vence, você precisa controlar quem o utiliza ou quer atendimento delivery sem parar a rotina, ninguém quer perder horas repetindo o mesmo problema para atendentes diferentes.",
+            "À frente da Notum Digital, Vinicius Carpes atua há 7 anos no ramo mantendo um padrão simples e raro no setor: atendimento direto, processos transparentes e compromisso real com prazos. Com escritório físico em Mesquita (RJ), atendimento delivery e online para todo o Brasil, você sabe exatamente com quem está falando e quem responde pelo resultado.",
           ]}
           quote="Tecnologia precisa trabalhar a favor do seu negócio. Nosso compromisso é entregar segurança, clareza e um atendimento em que você pode confiar de verdade."
           highlights={[
@@ -452,7 +452,7 @@ export default function HomePage() {
             },
             {
               label: "Visão integrada",
-              description: "Certificação digital, suporte especializado e equipamentos no mesmo lugar.",
+              description: "Certificação digital, controle de uso e atendimento delivery no mesmo lugar.",
             },
             {
               label: "Todo o Brasil",
@@ -486,7 +486,7 @@ export default function HomePage() {
                 Perguntas frequentes
               </h2>
               <p className="text-base text-gray-300">
-                Esclarecimentos sobre certificação digital, prazos e assistência técnica.
+                Esclarecimentos sobre certificação digital, controle de uso e atendimento delivery.
               </p>
             </div>
 
@@ -526,7 +526,7 @@ export default function HomePage() {
             </h2>
 
             <p className="text-base sm:text-xl text-gray-200 max-w-2xl mx-auto leading-relaxed">
-              Fale agora com a Notum e resolva certificação, suporte ou equipamentos com um único parceiro.
+              Fale agora com a Notum e resolva emissão, controle de uso ou atendimento delivery com um único parceiro.
             </p>
 
             <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">

@@ -10,18 +10,18 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://notumtecnologia.com.br"),
   title: {
-    default: "Notum Tecnologia | Certificação Digital, Assistência e Produtos de TI",
+    default: "Notum Tecnologia | Certificação Digital, Controle de Uso e Delivery",
     template: "%s | Notum Tecnologia",
   },
   description:
-    "A Notum Tecnologia une produtos, assistência técnica e certificação digital em todo o Brasil, com escritório em Mesquita (RJ). 7 anos de atuação no ramo.",
+    "A Notum Tecnologia une certificação digital, controle de uso de certificado e atendimento delivery, com escritório em Mesquita (RJ) e atuação em todo o Brasil.",
   keywords: [
     "Certificado Digital",
     "Certificado Digital Online",
     "e-CNPJ",
     "e-CPF",
-    "Assistência Técnica",
-    "Produtos de TI",
+    "Controle de Uso de Certificado",
+    "Atendimento Delivery",
     "Mesquita RJ",
     "Notum Tecnologia",
     "Emissão Certificado Digital",
@@ -39,21 +39,21 @@ export const metadata: Metadata = {
     siteName: "Notum Tecnologia",
     title: "Notum Tecnologia | Certificação, Tecnologia e Confiança",
     description:
-      "Do suporte do dia a dia à emissão de certificados digitais e-CNPJ e e-CPF para todo o Brasil, com agilidade e atendimento direto.",
+      "Certificação digital e-CNPJ e e-CPF, controle de uso de certificado e atendimento delivery, com agilidade e atendimento direto para todo o Brasil.",
     images: [
       {
         url: "/brand/logo/logo-principal.png",
         width: 1200,
         height: 630,
-        alt: "Notum Tecnologia - Certificação e Soluções em TI",
+        alt: "Notum Tecnologia - Certificação Digital, Controle de Uso e Atendimento Delivery",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Notum Tecnologia | Certificação e TI",
+    title: "Notum Tecnologia | Certificação Digital, Controle de Uso e Delivery",
     description:
-      "A Notum une assistência técnica, produtos e certificados digitais em todo o Brasil, com escritório em Mesquita (RJ). 7 anos de atuação no ramo.",
+      "A Notum une certificação digital, controle de uso de certificado e atendimento delivery, com escritório em Mesquita (RJ) e atuação em todo o Brasil.",
     images: ["/brand/logo/logo-principal.png"],
   },
   robots: {
@@ -74,7 +74,7 @@ export default function RootLayout({
     name: "Notum Tecnologia e Soluções Ltda",
     alternateName: "Notum Tecnologia",
     description:
-      "Consultoria em TI, assistência técnica e emissão de certificados digitais e-CNPJ e e-CPF.",
+      "Emissão de certificados digitais e-CNPJ e e-CPF, controle de uso de certificado e atendimento delivery.",
     taxID: "02.765.891/0001-00",
     address: {
       "@type": "PostalAddress",

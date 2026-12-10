@@ -27,7 +27,7 @@ export function Footer() {
               />
             </div>
             <p className="text-sm text-gray-400 max-w-md leading-relaxed">
-              Notum vem do latim e significa &quot;certificar&quot;. Unimos produtos, assistência técnica especializada e certificação digital em um único parceiro confiável para o seu negócio.
+              Notum vem do latim e significa &quot;certificar&quot;. Unimos certificação digital, controle de uso de certificado e atendimento delivery em um único parceiro confiável para o seu negócio.
             </p>
             <div className="flex items-center gap-2 text-xs text-brand-sky/90 font-medium pt-2">
               <ShieldCheck className="w-4 h-4 text-brand-sky" />
@@ -143,7 +143,7 @@ export function Footer() {
             © 2026 Notum Tecnologia e Soluções Ltda · CNPJ {NOTUM_CNPJ}. Todos os direitos reservados.
           </p>
           <p className="text-gray-600">
-            Tecnologia, Assistência e Certificação Digital
+            Certificação Digital, Controle de Uso e Atendimento Delivery
           </p>
         </div>
       </div>
