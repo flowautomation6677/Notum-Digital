@@ -47,9 +47,9 @@ export function Accordion({ items, className = "", defaultOpenId }: AccordionPro
               aria-expanded={isOpen}
               aria-controls={contentId}
               onClick={() => toggleItem(item.id)}
-              className="flex w-full items-center justify-between p-5 sm:p-6 text-left transition-colors cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky focus-visible:ring-inset"
+              className="flex w-full items-center justify-between p-4 sm:p-6 min-h-[56px] text-left transition-colors cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky focus-visible:ring-inset"
             >
-              <span className="text-base sm:text-lg font-semibold text-white pr-4">
+              <span className="text-base sm:text-lg font-semibold text-white pr-3 sm:pr-4 leading-snug">
                 {item.question}
               </span>
               <div
@@ -76,7 +76,7 @@ export function Accordion({ items, className = "", defaultOpenId }: AccordionPro
                   transition={{ duration: 0.25, ease: "easeInOut" }}
                   className="overflow-hidden"
                 >
-                  <div className="px-5 sm:px-6 pb-6 pt-1 text-sm sm:text-base text-gray-300 leading-relaxed border-t border-brand-slate/20">
+                  <div className="px-4 sm:px-6 pb-5 sm:pb-6 pt-2 sm:pt-1 text-sm sm:text-base text-gray-300 leading-relaxed border-t border-brand-slate/20">
                     {item.answer}
                   </div>
                 </motion.div>

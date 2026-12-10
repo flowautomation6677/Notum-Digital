@@ -67,7 +67,7 @@ export function FounderSection({
       id={id}
       aria-labelledby={headingId}
       className={cn(
-        "relative py-24 sm:py-32 bg-brand-petroleum border-b border-brand-slate/20 overflow-hidden",
+        "relative py-16 sm:py-24 lg:py-32 bg-brand-petroleum border-b border-brand-slate/20 overflow-hidden",
         className
       )}
     >
@@ -108,8 +108,8 @@ export function FounderSection({
               </div>
 
               {/* Cartão de Identificação Sobreposto */}
-              <figcaption className="relative -mt-12 ml-4 mr-1 sm:ml-6 sm:mr-2 z-10 rounded-xl bg-[#141e23]/95 border border-brand-sky/35 px-5 py-4 shadow-xl backdrop-blur-md flex items-center justify-between gap-4">
-                <div>
+              <figcaption className="relative -mt-12 ml-3 mr-1 sm:ml-6 sm:mr-2 z-10 rounded-xl bg-[#141e23]/95 border border-brand-sky/35 px-4 py-3.5 sm:px-5 sm:py-4 shadow-xl backdrop-blur-md flex items-center justify-between gap-3 sm:gap-4">
+                <div className="min-w-0">
                   <span className="block text-base sm:text-lg font-extrabold tracking-tight text-white">
                     Vinicius Carpes
                   </span>
@@ -145,12 +145,12 @@ export function FounderSection({
 
             <h2
               id={headingId}
-              className="text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight text-white leading-[1.15]"
+              className="text-2xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight text-white leading-[1.15]"
             >
               {title}
             </h2>
 
-            <p className="text-lg sm:text-xl text-brand-sky font-medium leading-relaxed">
+            <p className="text-base sm:text-xl text-brand-sky font-medium leading-relaxed">
               {lead}
             </p>
 
@@ -161,7 +161,7 @@ export function FounderSection({
             </div>
 
             {/* Citação Editorial */}
-            <blockquote className="border-l-2 border-brand-sky pl-5 py-1.5 space-y-2 bg-brand-petroleum-card/40 rounded-r-xl pr-4">
+            <blockquote className="border-l-2 border-brand-sky pl-4 sm:pl-5 py-2 sm:py-1.5 space-y-2 bg-brand-petroleum-card/40 rounded-r-xl pr-3.5 sm:pr-4">
               <p className="text-sm sm:text-base italic text-gray-100 leading-relaxed">
                 &ldquo;{quote}&rdquo;
               </p>
@@ -177,7 +177,7 @@ export function FounderSection({
                 <div key={index} className="space-y-1.5">
                   <div className="w-7 h-0.5 bg-brand-sky/70" aria-hidden="true" />
                   <h3 className="text-sm font-bold text-white">{item.label}</h3>
-                  <p className="text-xs text-gray-400 leading-relaxed">
+                  <p className="text-sm lg:text-xs text-gray-400 leading-relaxed">
                     {item.description}
                   </p>
                 </div>
@@ -191,6 +191,7 @@ export function FounderSection({
                   isExternal
                   variant="outline"
                   size="md"
+                  className="w-full sm:w-auto"
                   rightIcon={<ArrowRight className="w-4 h-4" />}
                 >
                   {ctaLabel}

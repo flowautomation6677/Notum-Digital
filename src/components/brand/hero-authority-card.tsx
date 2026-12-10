@@ -24,7 +24,7 @@ export function HeroAuthorityCard() {
       />
 
       {/* Card Glassmórfico Principal */}
-      <div className="relative overflow-hidden rounded-3xl border border-white/20 bg-gradient-to-b from-white/[0.12] via-[#1b2b38]/80 to-[#141f2a]/95 p-7 sm:p-9 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.65)] backdrop-blur-xl">
+      <div className="relative overflow-hidden rounded-3xl border border-white/20 bg-gradient-to-b from-white/[0.12] via-[#1b2b38]/80 to-[#141f2a]/95 p-5 sm:p-9 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.65)] backdrop-blur-xl">
         {/* Linha especular no topo do card */}
         <div
           className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-brand-sky/75 to-transparent pointer-events-none"
@@ -159,14 +159,14 @@ export function HeroAuthorityCard() {
           <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
             Confiabilidade &amp; Autenticidade
           </h2>
-          <p className="text-xs sm:text-sm text-gray-300/90 leading-relaxed max-w-xs mx-auto">
+          <p className="text-sm text-gray-300/90 leading-relaxed max-w-xs mx-auto">
             &quot;Notum&quot;, do latim: <strong className="text-white font-semibold">certificar</strong>. Investigação técnica rigorosa e processos sem fricção.
           </p>
         </div>
 
         {/* Destaques Numéricos Inferiores */}
-        <div className="relative mt-7 pt-6 border-t border-white/10 grid grid-cols-2 gap-3.5">
-          <div className="rounded-xl bg-[#0e1922]/75 border border-white/10 px-4 py-3.5 text-left transition-colors hover:border-brand-sky/35">
+        <div className="relative mt-6 sm:mt-7 pt-5 sm:pt-6 border-t border-white/10 grid grid-cols-2 gap-3 sm:gap-3.5">
+          <div className="rounded-xl bg-[#0e1922]/75 border border-white/10 px-3.5 py-3 sm:px-4 sm:py-3.5 text-left transition-colors hover:border-brand-sky/35">
             <span className="block text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
               7+
             </span>
@@ -174,7 +174,7 @@ export function HeroAuthorityCard() {
               Anos de atuação
             </span>
           </div>
-          <div className="rounded-xl bg-[#0e1922]/75 border border-white/10 px-4 py-3.5 text-left transition-colors hover:border-brand-sky/35">
+          <div className="rounded-xl bg-[#0e1922]/75 border border-white/10 px-3.5 py-3 sm:px-4 sm:py-3.5 text-left transition-colors hover:border-brand-sky/35">
             <span className="block text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
               100%
             </span>

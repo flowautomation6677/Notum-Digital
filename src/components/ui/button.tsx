@@ -30,13 +30,13 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const baseStyles =
-      "inline-flex items-center justify-center font-semibold tracking-wide transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky focus-visible:ring-offset-2 focus-visible:ring-offset-brand-petroleum disabled:pointer-events-none disabled:opacity-50 select-none group";
+      "inline-flex items-center justify-center text-center max-w-full font-semibold tracking-wide transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky focus-visible:ring-offset-2 focus-visible:ring-offset-brand-petroleum disabled:pointer-events-none disabled:opacity-50 select-none group";
 
     const sizeStyles = {
-      sm: "text-xs px-3.5 py-2 rounded-md gap-1.5",
-      md: "text-sm px-5 py-2.5 rounded-lg gap-2",
-      lg: "text-base px-7 py-3.5 rounded-lg gap-2.5 shadow-lg",
-      xl: "text-lg px-8 py-4 rounded-xl gap-3 shadow-xl font-bold",
+      sm: "text-xs px-3.5 py-2 min-h-[44px] lg:min-h-0 rounded-md gap-1.5",
+      md: "text-sm px-5 py-2.5 min-h-[44px] lg:min-h-0 rounded-lg gap-2",
+      lg: "text-sm sm:text-base px-5 sm:px-7 py-3.5 min-h-[48px] lg:min-h-0 rounded-lg gap-2.5 shadow-lg",
+      xl: "text-base sm:text-lg px-5 sm:px-8 py-3.5 sm:py-4 min-h-[48px] lg:min-h-0 rounded-xl gap-2.5 sm:gap-3 shadow-xl font-bold",
     };
 
     const variantStyles = {

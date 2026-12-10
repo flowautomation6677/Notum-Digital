@@ -57,7 +57,7 @@ export default function HomePage() {
   ];
 
   return (
-    <div className="relative min-h-screen bg-brand-petroleum text-white flex flex-col">
+    <div className="relative min-h-screen bg-brand-petroleum text-white flex flex-col overflow-x-clip">
       <Navbar />
 
       <main className="flex-grow">
@@ -66,7 +66,7 @@ export default function HomePage() {
         ========================================================= */}
         <section
           id="hero-section"
-          className="relative min-h-[90vh] flex items-center justify-center pt-32 pb-24 overflow-hidden bg-gradient-brand-subtle"
+          className="relative min-h-[90vh] flex items-center justify-center pt-28 pb-16 sm:pt-32 sm:pb-24 overflow-hidden bg-gradient-brand-subtle"
         >
           {/* Background Textures */}
           <div
@@ -81,13 +81,13 @@ export default function HomePage() {
               {/* Coluna Texto (7 Colunas no Desktop) */}
               <div className="lg:col-span-7 space-y-6 text-left">
                 {/* Badge de Autoridade */}
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-navy/60 border border-brand-sky/30 text-brand-sky text-[11px] sm:text-xs font-semibold uppercase tracking-wider backdrop-blur-sm">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-navy/60 border border-brand-sky/30 text-brand-sky text-xs font-semibold uppercase tracking-wider leading-snug backdrop-blur-sm">
                   <ShieldCheck className="w-3.5 h-3.5 text-brand-sky flex-shrink-0" aria-hidden="true" />
                   <span>7 anos de atuação · Mesquita (RJ) e todo o Brasil</span>
                 </div>
 
                 {/* H1 Principal */}
-                <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] xl:text-[3.75rem] font-extrabold tracking-tight text-white leading-[1.08]">
+                <h1 className="text-[2rem] sm:text-5xl lg:text-[3.4rem] xl:text-[3.75rem] font-extrabold tracking-tight text-white leading-[1.1] sm:leading-[1.08]">
                   Certificação, tecnologia e{" "}
                   <span className="text-brand-sky">confiança</span>{" "}
                   para o seu negócio
@@ -99,13 +99,13 @@ export default function HomePage() {
                 </p>
 
                 {/* Ações de Conversão */}
-                <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap lg:flex-nowrap items-stretch sm:items-center gap-3.5 sm:gap-4">
                   <Button
                     href={getWhatsAppLink("Olá! Gostaria de falar com um especialista da Notum Tecnologia.")}
                     isExternal
                     variant="primary"
                     size="lg"
-                    className="rounded-xl font-bold"
+                    className="rounded-xl font-bold lg:px-5 xl:px-7 lg:text-[15px] xl:text-base sm:whitespace-nowrap"
                     rightIcon={<ArrowRight className="w-5 h-5" />}
                   >
                     Falar com um especialista
@@ -115,7 +115,7 @@ export default function HomePage() {
                     href="/certificado-digital/"
                     variant="secondary"
                     size="lg"
-                    className="rounded-xl bg-brand-petroleum/60 border-white/25 hover:border-brand-sky/50 hover:bg-brand-petroleum-card backdrop-blur-sm"
+                    className="rounded-xl bg-brand-petroleum/60 border-white/25 hover:border-brand-sky/50 hover:bg-brand-petroleum-card backdrop-blur-sm lg:px-5 xl:px-7 lg:text-[15px] xl:text-base sm:whitespace-nowrap"
                     leftIcon={<Lock className="w-4 h-4 text-brand-sky" />}
                   >
                     Emitir Certificado Digital
@@ -152,7 +152,7 @@ export default function HomePage() {
         ========================================================= */}
         <section
           id="sobre"
-          className="relative py-24 sm:py-32 bg-[#111921] border-t border-b border-brand-slate/20 overflow-hidden"
+          className="relative py-16 sm:py-24 lg:py-32 bg-[#111921] border-t border-b border-brand-slate/20 overflow-hidden"
         >
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
@@ -168,11 +168,11 @@ export default function HomePage() {
                   <span>História &amp; Propósito</span>
                 </div>
 
-                <h2 className="text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight text-white">
+                <h2 className="text-2xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight text-white">
                   Por que &quot;Notum&quot;
                 </h2>
 
-                <p className="text-lg sm:text-xl text-brand-sky font-medium leading-relaxed">
+                <p className="text-base sm:text-xl text-brand-sky font-medium leading-relaxed">
                   Notum vem do latim e significa &quot;certificar&quot;. É a base de tudo o que fazemos: garantir confiabilidade, controle e autenticidade em cada certificado e atendimento que entregamos.
                 </p>
 
@@ -190,7 +190,7 @@ export default function HomePage() {
                       <Building2 className="w-4 h-4 text-brand-sky flex-shrink-0" aria-hidden="true" />
                       <span>Sede Própria no RJ</span>
                     </h3>
-                    <p className="text-xs text-gray-300/85 leading-relaxed">
+                    <p className="text-sm lg:text-xs text-gray-300/85 leading-relaxed">
                       Localizada em Mesquita (RJ), com atendimento presencial, delivery e online para empresas de todo o Brasil.
                     </p>
                   </div>
@@ -204,7 +204,7 @@ export default function HomePage() {
                       <Award className="w-4 h-4 text-brand-sky flex-shrink-0" aria-hidden="true" />
                       <span>7 Anos de Atuação</span>
                     </h3>
-                    <p className="text-xs text-gray-300/85 leading-relaxed">
+                    <p className="text-sm lg:text-xs text-gray-300/85 leading-relaxed">
                       7+ anos de experiência com solidez, compromisso ético e atendimento sem rodeios.
                     </p>
                   </div>
@@ -217,13 +217,13 @@ export default function HomePage() {
         {/* =========================================================
             3. SERVIÇOS
         ========================================================= */}
-        <section id="servicos" className="py-24 sm:py-32 bg-brand-petroleum relative">
+        <section id="servicos" className="py-16 sm:py-24 lg:py-32 bg-brand-petroleum relative">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
+            <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-4">
               <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-sky">
                 <span>Pilares de Atuação</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
+              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
                 O que a Notum faz por você
               </h2>
               <p className="text-base sm:text-lg text-gray-300">
@@ -232,9 +232,9 @@ export default function HomePage() {
             </div>
 
             {/* Grid Assimétrico de Serviços com Destaque no Carro-Chefe */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
               {/* Pilar 1: Certificado Digital (Card Destacado com Glow e Badge) */}
-              <div className="lg:col-span-1 relative flex flex-col rounded-2xl bg-gradient-to-b from-[#1c2e39] to-brand-petroleum-card p-8 border-2 border-brand-sky/60 shadow-xl shadow-brand-sky/10 justify-between">
+              <div className="md:col-span-2 lg:col-span-1 relative flex flex-col rounded-2xl bg-gradient-to-b from-[#1c2e39] to-brand-petroleum-card p-6 sm:p-8 lg:p-6 xl:p-8 border-2 border-brand-sky/60 shadow-xl shadow-brand-sky/10 justify-between">
                 {/* Badge Destaque */}
                 <div className="absolute -top-3.5 left-6 bg-brand-sky text-brand-petroleum px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase shadow-md">
                   Mais Procurado
@@ -245,20 +245,20 @@ export default function HomePage() {
                     <Lock className="w-7 h-7" />
                   </div>
                   <div>
-                    <h3 className="text-2xl font-bold text-white mb-3">
+                    <h3 className="text-xl sm:text-2xl font-bold text-white mb-3">
                       Certificado Digital
                     </h3>
                     <p className="text-sm text-gray-300 leading-relaxed">
                       Emissão de certificados digitais (e-CNPJ, e-CPF e outros) com atendimento direto e suporte em toda a documentação, sem deixar sua empresa travada por um certificado vencido.
                     </p>
                   </div>
-                  <ul className="space-y-2.5 text-xs text-gray-300 pt-2 border-t border-brand-slate/20">
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-brand-sky flex-shrink-0" />
+                  <ul className="space-y-2.5 text-sm lg:text-xs text-gray-300 pt-2 border-t border-brand-slate/20">
+                    <li className="flex items-start sm:items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-brand-sky flex-shrink-0 mt-0.5 sm:mt-0" />
                       <span>Validação rápida presencial ou por videoconferência</span>
                     </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-brand-sky flex-shrink-0" />
+                    <li className="flex items-start sm:items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-brand-sky flex-shrink-0 mt-0.5 sm:mt-0" />
                       <span>e-CNPJ A1, A3 e e-CPF para pessoa física</span>
                     </li>
                   </ul>
@@ -278,26 +278,26 @@ export default function HomePage() {
               </div>
 
               {/* Pilar 2: Controle de Uso de Certificado */}
-              <div className="lg:col-span-1 flex flex-col rounded-2xl bg-brand-petroleum-card p-8 border border-brand-slate/30 shadow-lg justify-between hover:border-brand-slate/60 transition-all">
+              <div className="lg:col-span-1 flex flex-col rounded-2xl bg-brand-petroleum-card p-6 sm:p-8 lg:p-6 xl:p-8 border border-brand-slate/30 shadow-lg justify-between hover:border-brand-slate/60 transition-all">
                 <div className="space-y-6">
                   <div className="w-14 h-14 rounded-xl bg-brand-navy border border-brand-slate/40 flex items-center justify-center text-brand-sky">
                     <KeyRound className="w-7 h-7" />
                   </div>
                   <div>
-                    <h3 className="text-2xl font-bold text-white mb-3">
+                    <h3 className="text-xl sm:text-2xl font-bold text-white mb-3">
                       Controle de Uso de Certificado
                     </h3>
                     <p className="text-sm text-gray-300 leading-relaxed">
                       Hoje você tem controle de quem utiliza seu certificado digital?
                     </p>
                   </div>
-                  <ul className="space-y-2.5 text-xs text-gray-300 pt-2 border-t border-brand-slate/20">
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-brand-sky flex-shrink-0" />
+                  <ul className="space-y-2.5 text-sm lg:text-xs text-gray-300 pt-2 border-t border-brand-slate/20">
+                    <li className="flex items-start sm:items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-brand-sky flex-shrink-0 mt-0.5 sm:mt-0" />
                       <span>Saiba quem usa e quando seu certificado é utilizado</span>
                     </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-brand-sky flex-shrink-0" />
+                    <li className="flex items-start sm:items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-brand-sky flex-shrink-0 mt-0.5 sm:mt-0" />
                       <span>Registro de uso e segurança sem perder o controle</span>
                     </li>
                   </ul>
@@ -317,26 +317,26 @@ export default function HomePage() {
               </div>
 
               {/* Pilar 3: Atendimento Delivery */}
-              <div className="lg:col-span-1 flex flex-col rounded-2xl bg-brand-petroleum-card p-8 border border-brand-slate/30 shadow-lg justify-between hover:border-brand-slate/60 transition-all">
+              <div className="lg:col-span-1 flex flex-col rounded-2xl bg-brand-petroleum-card p-6 sm:p-8 lg:p-6 xl:p-8 border border-brand-slate/30 shadow-lg justify-between hover:border-brand-slate/60 transition-all">
                 <div className="space-y-6">
                   <div className="w-14 h-14 rounded-xl bg-brand-navy border border-brand-slate/40 flex items-center justify-center text-brand-sky">
                     <Truck className="w-7 h-7" />
                   </div>
                   <div>
-                    <h3 className="text-2xl font-bold text-white mb-3">
+                    <h3 className="text-xl sm:text-2xl font-bold text-white mb-3">
                       Atendimento Delivery
                     </h3>
                     <p className="text-sm text-gray-300 leading-relaxed">
                       A Notum vai até você. Atendemos onde você estiver, sem precisar se deslocar até nossa loja ou escritório.
                     </p>
                   </div>
-                  <ul className="space-y-2.5 text-xs text-gray-300 pt-2 border-t border-brand-slate/20">
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-brand-sky flex-shrink-0" />
+                  <ul className="space-y-2.5 text-sm lg:text-xs text-gray-300 pt-2 border-t border-brand-slate/20">
+                    <li className="flex items-start sm:items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-brand-sky flex-shrink-0 mt-0.5 sm:mt-0" />
                       <span>Atendimento no endereço da sua empresa ou residência</span>
                     </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-brand-sky flex-shrink-0" />
+                    <li className="flex items-start sm:items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-brand-sky flex-shrink-0 mt-0.5 sm:mt-0" />
                       <span>Agilidade e comodidade sem interromper sua rotina</span>
                     </li>
                   </ul>
@@ -363,11 +363,11 @@ export default function HomePage() {
         ========================================================= */}
         <section
           id="diferenciais"
-          className="relative py-24 bg-gradient-brand text-white overflow-hidden"
+          className="relative py-16 sm:py-24 bg-gradient-brand text-white overflow-hidden"
         >
           {/* Lupa em Traço Fino de Marca D'água ao Fundo */}
           <div
-            className="absolute -right-16 -bottom-16 w-96 h-96 opacity-10 pointer-events-none select-none"
+            className="absolute -right-16 -bottom-16 w-64 h-64 sm:w-96 sm:h-96 opacity-10 pointer-events-none select-none"
             aria-hidden="true"
           >
             <Image
@@ -379,11 +379,11 @@ export default function HomePage() {
           </div>
 
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
-            <div className="max-w-3xl mb-16 space-y-4">
-              <span className="text-xs font-bold uppercase tracking-widest text-brand-sky bg-brand-navy/60 px-3 py-1 rounded border border-brand-sky/30">
+            <div className="max-w-3xl mb-10 sm:mb-16 space-y-4">
+              <span className="inline-block text-xs font-bold uppercase tracking-widest text-brand-sky bg-brand-navy/60 px-3 py-1 rounded border border-brand-sky/30">
                 Padrão Notum
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
+              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
                 Por que empresas confiam na Notum
               </h2>
               <p className="text-base sm:text-lg text-gray-200">
@@ -391,12 +391,12 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
               {/* Diferencial 1 */}
               <div className="bg-brand-navy/80 rounded-xl p-6 border border-brand-sky/20 backdrop-blur-sm space-y-3">
                 <div className="text-brand-sky font-bold text-2xl">01</div>
                 <h4 className="font-bold text-lg text-white">Atendimento Direto</h4>
-                <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                <p className="text-sm text-gray-300 leading-relaxed">
                   Atendimento técnico direto, sem enrolação. Você fala com quem entende do assunto e resolve sua pendência.
                 </p>
               </div>
@@ -405,7 +405,7 @@ export default function HomePage() {
               <div className="bg-brand-navy/80 rounded-xl p-6 border border-brand-sky/20 backdrop-blur-sm space-y-3">
                 <div className="text-brand-sky font-bold text-2xl">02</div>
                 <h4 className="font-bold text-lg text-white">Processos Claros</h4>
-                <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                <p className="text-sm text-gray-300 leading-relaxed">
                   Processos de certificação claros, sem letras miúdas. Você sabe exatamente o que precisa e quando fica pronto.
                 </p>
               </div>
@@ -414,7 +414,7 @@ export default function HomePage() {
               <div className="bg-brand-navy/80 rounded-xl p-6 border border-brand-sky/20 backdrop-blur-sm space-y-3">
                 <div className="text-brand-sky font-bold text-2xl">03</div>
                 <h4 className="font-bold text-lg text-white">Parceiro Único</h4>
-                <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                <p className="text-sm text-gray-300 leading-relaxed">
                   Um único parceiro para emissão, controle de uso de certificado e atendimento delivery: menos burocracia e mais segurança.
                 </p>
               </div>
@@ -423,7 +423,7 @@ export default function HomePage() {
               <div className="bg-brand-navy/80 rounded-xl p-6 border border-brand-sky/20 backdrop-blur-sm space-y-3">
                 <div className="text-brand-sky font-bold text-2xl">04</div>
                 <h4 className="font-bold text-lg text-white">7 Anos de Atuação</h4>
-                <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                <p className="text-sm text-gray-300 leading-relaxed">
                   Experiência consolidada atuando há 7 anos no ramo com soluções tecnológicas corporativas e certificação digital.
                 </p>
               </div>
@@ -476,13 +476,13 @@ export default function HomePage() {
         {/* =========================================================
             7. PERGUNTAS FREQUENTES
         ========================================================= */}
-        <section id="faq" className="py-24 sm:py-32 bg-brand-petroleum">
+        <section id="faq" className="py-16 sm:py-24 lg:py-32 bg-brand-petroleum">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-16 space-y-4">
+            <div className="text-center mb-10 sm:mb-16 space-y-4">
               <span className="text-xs font-bold uppercase tracking-widest text-brand-sky">
                 Tire suas dúvidas
               </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+              <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
                 Perguntas frequentes
               </h2>
               <p className="text-base text-gray-300">
@@ -499,12 +499,12 @@ export default function HomePage() {
         ========================================================= */}
         <section
           id="final-cta-section"
-          className="relative py-24 sm:py-32 bg-gradient-brand text-white overflow-hidden"
+          className="relative py-16 sm:py-24 lg:py-32 bg-gradient-brand text-white overflow-hidden"
         >
           {/* Textura Geométrica e Lupa ao Fundo */}
           <NotumGeometricPattern opacity={0.15} />
           <div
-            className="absolute -left-20 -bottom-20 w-80 h-80 opacity-10 pointer-events-none select-none"
+            className="absolute -left-20 -bottom-20 w-64 h-64 sm:w-80 sm:h-80 opacity-10 pointer-events-none select-none"
             aria-hidden="true"
           >
             <Image
@@ -515,13 +515,13 @@ export default function HomePage() {
             />
           </div>
 
-          <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10 space-y-8">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-navy/70 border border-brand-sky/40 text-brand-sky text-xs font-bold uppercase tracking-wider">
-              <MessageSquare className="w-4 h-4" />
+          <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10 space-y-6 sm:space-y-8">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-navy/70 border border-brand-sky/40 text-brand-sky text-xs font-bold uppercase tracking-wider max-w-full">
+              <MessageSquare className="w-4 h-4 flex-shrink-0" />
               <span>Atendimento Direto & Imediato</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white max-w-3xl mx-auto leading-tight">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white max-w-3xl mx-auto leading-tight">
               Pronto para ter mais confiança na sua tecnologia?
             </h2>
 
@@ -529,12 +529,13 @@ export default function HomePage() {
               Fale agora com a Notum e resolva emissão, controle de uso ou atendimento delivery com um único parceiro.
             </p>
 
-            <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div className="pt-2 sm:pt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4">
               <Button
                 href={getWhatsAppLink("Olá! Vim pelo site institucional da Notum e gostaria de atendimento agora.")}
                 isExternal
                 variant="primary"
                 size="xl"
+                className="w-full sm:w-auto"
                 leftIcon={<MessageSquare className="w-5 h-5 text-brand-petroleum" />}
               >
                 Falar no WhatsApp

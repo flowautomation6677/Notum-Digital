@@ -72,21 +72,23 @@ export default function CertificadoDigitalPage() {
   ];
 
   return (
-    <div className="relative min-h-screen bg-brand-petroleum text-white flex flex-col selection:bg-brand-sky selection:text-brand-petroleum">
+    <div className="relative min-h-screen bg-brand-petroleum text-white flex flex-col overflow-x-clip selection:bg-brand-sky selection:text-brand-petroleum">
       {/* Top Header Simplificado da LP (Foco em Conversão) */}
-      <header className="w-full bg-brand-petroleum/90 backdrop-blur-md border-b border-brand-slate/20 py-4 px-4 sm:px-8 sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <Link href="/" className="relative h-9 w-40 sm:w-48 block">
-            <Image
-              src="/brand/logo/logo-horizontal-fundo-escuro.png"
-              alt="Notum Tecnologia"
-              fill
-              priority
-              className="object-contain object-left"
-            />
+      <header className="w-full bg-brand-petroleum/90 backdrop-blur-md border-b border-brand-slate/20 py-3 sm:py-4 px-4 sm:px-6 lg:px-8 sticky top-0 z-40">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
+          <Link href="/" className="flex items-center min-h-[44px] shrink-0">
+            <div className="relative h-8 sm:h-9 w-32 sm:w-44 lg:w-48">
+              <Image
+                src="/brand/logo/logo-horizontal-fundo-escuro.png"
+                alt="Notum Tecnologia"
+                fill
+                priority
+                className="object-contain object-left"
+              />
+            </div>
           </Link>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 shrink-0">
             <span className="hidden md:inline text-xs text-gray-300 font-medium">
               Dúvidas sobre documentação?
             </span>
@@ -95,6 +97,7 @@ export default function CertificadoDigitalPage() {
               isExternal
               variant="primary"
               size="sm"
+              className="px-3 sm:px-3.5 whitespace-nowrap"
               leftIcon={<MessageSquare className="w-4 h-4" />}
             >
               Falar no WhatsApp
@@ -109,22 +112,22 @@ export default function CertificadoDigitalPage() {
         ========================================================= */}
         <section
           id="hero-section"
-          className="relative min-h-[85vh] flex items-center justify-center pt-16 pb-20 overflow-hidden bg-gradient-brand-subtle"
+          className="relative min-h-[85vh] flex items-center justify-center pt-10 pb-16 sm:pt-16 sm:pb-20 overflow-hidden bg-gradient-brand-subtle"
         >
           {/* Textura Notum e Grid Técnico */}
           <NotumGeometricPattern opacity={0.12} />
           <TechnicalGridOverlay />
 
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 items-center">
               {/* Coluna Texto (7 Colunas) */}
               <div className="lg:col-span-7 space-y-6 text-left">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-sky/15 border border-brand-sky/40 text-brand-sky text-xs font-bold uppercase tracking-wider">
-                  <ShieldCheck className="w-4 h-4" />
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-sky/15 border border-brand-sky/40 text-brand-sky text-xs font-bold uppercase tracking-wider leading-snug">
+                  <ShieldCheck className="w-4 h-4 flex-shrink-0" />
                   <span>Emissão Rápida e Homologada ICP-Brasil</span>
                 </div>
 
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
+                <h1 className="text-[1.75rem] sm:text-4xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight text-white leading-[1.14] sm:leading-[1.12]">
                   Seu certificado digital, emitido hoje:{" "}
                   <span className="text-brand-sky underline decoration-brand-sky/40 underline-offset-4">
                     sem fila, sem enrolação
@@ -136,7 +139,7 @@ export default function CertificadoDigitalPage() {
                 </p>
 
                 {/* Bloco de Conversão Direto */}
-                <div className="pt-2 space-y-3">
+                <div className="pt-2 space-y-2 sm:space-y-3">
                   <Button
                     href={getWhatsAppLink("Olá! Preciso emitir meu certificado digital agora (e-CNPJ / e-CPF).")}
                     isExternal
@@ -153,7 +156,7 @@ export default function CertificadoDigitalPage() {
                       href={getWhatsAppLink("Olá! Já sei qual certificado preciso e gostaria de agilizar pelo WhatsApp.")}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs text-brand-sky hover:underline font-medium"
+                      className="inline-flex items-center gap-1.5 text-sm sm:text-xs text-brand-sky hover:underline font-medium min-h-[44px] lg:min-h-0 py-2 lg:py-0"
                     >
                       <span>Já sei o que preciso → falar direto no WhatsApp</span>
                     </a>
@@ -161,23 +164,23 @@ export default function CertificadoDigitalPage() {
                 </div>
 
                 {/* Linha de Confiança (Microcopy) */}
-                <div className="pt-4 border-t border-brand-slate/20 text-xs text-gray-300 flex flex-wrap gap-x-4 gap-y-2">
+                <div className="pt-4 border-t border-brand-slate/20 text-xs text-gray-300 flex flex-col sm:flex-row sm:flex-wrap gap-x-4 gap-y-2">
                   <span className="font-semibold text-white">
                     Escritório em Mesquita (RJ) e atendimento em todo o Brasil
                   </span>
-                  <span className="text-brand-slate">•</span>
+                  <span className="hidden sm:inline text-brand-slate">•</span>
                   <span>7 anos de atuação</span>
-                  <span className="text-brand-slate">•</span>
+                  <span className="hidden sm:inline text-brand-slate">•</span>
                   <span>Atendimento direto, sem call center</span>
-                  <span className="text-brand-slate">•</span>
+                  <span className="hidden sm:inline text-brand-slate">•</span>
                   <span>Videoconferência ou Presencial</span>
                 </div>
               </div>
 
               {/* Coluna Visual (5 Colunas) - Lupa em Traço Fino Sangrando */}
               <div className="lg:col-span-5 relative flex justify-center">
-                <div className="relative w-full max-w-md bg-brand-petroleum-card/90 rounded-2xl border border-brand-sky/40 p-8 shadow-2xl backdrop-blur-md space-y-6">
-                  <div className="flex items-center justify-between border-b border-brand-slate/20 pb-4">
+                <div className="relative w-full max-w-md bg-brand-petroleum-card/90 rounded-2xl border border-brand-sky/40 p-5 sm:p-8 shadow-2xl backdrop-blur-md space-y-5 sm:space-y-6">
+                  <div className="flex items-center justify-between gap-2 border-b border-brand-slate/20 pb-4">
                     <div className="flex items-center gap-2">
                       <div className="w-3 h-3 rounded-full bg-red-400" />
                       <div className="w-3 h-3 rounded-full bg-yellow-400" />
@@ -237,11 +240,11 @@ export default function CertificadoDigitalPage() {
         {/* =========================================================
             2. AGITAÇÃO DA DOR: UM CERTIFICADO VENCIDO TRAVA MAIS DO QUE VOCÊ IMAGINA
         ========================================================= */}
-        <section className="py-24 bg-[#141e23] border-t border-b border-brand-slate/20">
+        <section className="py-16 sm:py-24 bg-[#141e23] border-t border-b border-brand-slate/20">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
+            <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 space-y-3">
               <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-red-300 bg-red-950/40 px-3 py-1 rounded border border-red-800/40">
-                <AlertTriangle className="w-4 h-4 text-red-400" />
+                <AlertTriangle className="w-4 h-4 text-red-400 flex-shrink-0" />
                 <span>Risco Operacional Imediato</span>
               </div>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
@@ -250,7 +253,7 @@ export default function CertificadoDigitalPage() {
             </div>
 
             {/* Grid 2x2 de Consequências */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
               {/* Consequência 1 */}
               <div className="flex items-start gap-4 p-5 sm:p-6 rounded-xl bg-brand-petroleum-card border border-brand-slate/30">
                 <div className="p-2.5 rounded-lg bg-red-500/10 text-red-400 border border-red-500/20 flex-shrink-0">
@@ -260,7 +263,7 @@ export default function CertificadoDigitalPage() {
                   <h4 className="font-bold text-white text-base mb-1">
                     Nota fiscal eletrônica bloqueada
                   </h4>
-                  <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                  <p className="text-sm text-gray-300 leading-relaxed">
                     Sua empresa para de faturar e expedir mercadorias de forma imediata.
                   </p>
                 </div>
@@ -275,7 +278,7 @@ export default function CertificadoDigitalPage() {
                   <h4 className="font-bold text-white text-base mb-1">
                     Acesso suspenso a sistemas do governo
                   </h4>
-                  <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                  <p className="text-sm text-gray-300 leading-relaxed">
                     Bloqueio no eSocial, Receita Federal, FGTS e participação em licitações.
                   </p>
                 </div>
@@ -290,7 +293,7 @@ export default function CertificadoDigitalPage() {
                   <h4 className="font-bold text-white text-base mb-1">
                     Assinatura de contratos travada
                   </h4>
-                  <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                  <p className="text-sm text-gray-300 leading-relaxed">
                     Perda de prazos judiciais, contratos societários e fechamento de novos negócios.
                   </p>
                 </div>
@@ -305,7 +308,7 @@ export default function CertificadoDigitalPage() {
                   <h4 className="font-bold text-white text-base mb-1">
                     Movimentação bancária PJ bloqueada
                   </h4>
-                  <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                  <p className="text-sm text-gray-300 leading-relaxed">
                     Impossibilidade de validar transações em bancos que exigem certificado digital ativo.
                   </p>
                 </div>
@@ -313,7 +316,7 @@ export default function CertificadoDigitalPage() {
             </div>
 
             {/* Fechamento com CTA */}
-            <div className="mt-12 text-center space-y-4 max-w-xl mx-auto">
+            <div className="mt-10 sm:mt-12 text-center space-y-4 max-w-xl mx-auto">
               <p className="text-sm sm:text-base text-gray-300 font-medium">
                 Quanto mais você adia, maior o risco de precisar resolver isso correndo, sem tempo para escolher com calma.
               </p>
@@ -322,6 +325,7 @@ export default function CertificadoDigitalPage() {
                 isExternal
                 variant="primary"
                 size="lg"
+                className="w-full sm:w-auto"
               >
                 Resolver isso agora
               </Button>
@@ -332,13 +336,13 @@ export default function CertificadoDigitalPage() {
         {/* =========================================================
             3. COMO FUNCIONA (TIMELINE CONECTADA EM 4 PASSOS)
         ========================================================= */}
-        <section className="py-24 sm:py-32 bg-brand-petroleum relative">
+        <section className="py-16 sm:py-24 lg:py-32 bg-brand-petroleum relative">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-3xl mx-auto mb-20 space-y-4">
+            <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-20 space-y-4">
               <span className="text-xs font-bold uppercase tracking-widest text-brand-sky">
                 Processo Transparente
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
+              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
                 Do primeiro contato ao certificado em mãos, sem mistério
               </h2>
               <p className="text-base sm:text-lg text-gray-300">
@@ -347,14 +351,14 @@ export default function CertificadoDigitalPage() {
             </div>
 
             {/* Timeline Horizontal no Desktop / Vertical no Mobile */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 relative">
               {/* Passo 1 */}
               <div className="relative flex flex-col p-6 rounded-2xl bg-brand-petroleum-card border border-brand-sky/40 space-y-4 shadow-lg">
                 <div className="text-4xl font-extrabold text-brand-sky">01</div>
                 <h3 className="text-lg font-bold text-white">
                   Você fala com a Notum e diz o que precisa
                 </h3>
-                <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                <p className="text-sm text-gray-300 leading-relaxed">
                   Sem formulário longo, sem robô: atendimento direto com quem resolve.
                 </p>
               </div>
@@ -365,7 +369,7 @@ export default function CertificadoDigitalPage() {
                 <h3 className="text-lg font-bold text-white">
                   Você envia os documentos
                 </h3>
-                <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                <p className="text-sm text-gray-300 leading-relaxed">
                   Lista simples e objetiva: avisamos exatamente o que falta para não perder tempo.
                 </p>
               </div>
@@ -376,7 +380,7 @@ export default function CertificadoDigitalPage() {
                 <h3 className="text-lg font-bold text-white">
                   Você faz a validação
                 </h3>
-                <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                <p className="text-sm text-gray-300 leading-relaxed">
                   Presencial ou por videoconferência, o que for mais rápido e cômodo para você.
                 </p>
               </div>
@@ -387,7 +391,7 @@ export default function CertificadoDigitalPage() {
                 <h3 className="text-lg font-bold text-white">
                   Seu certificado está pronto para uso
                 </h3>
-                <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                <p className="text-sm text-gray-300 leading-relaxed">
                   Emitido e validado, sem pendência para você resolver depois. Pronto para operar.
                 </p>
               </div>
@@ -398,10 +402,10 @@ export default function CertificadoDigitalPage() {
         {/* =========================================================
             4. O QUE MUDA QUANDO VOCÊ EMITE COM A NOTUM (GRADIENTE + GRID ASSIMÉTRICO)
         ========================================================= */}
-        <section className="relative py-24 bg-gradient-brand text-white overflow-hidden">
+        <section className="relative py-16 sm:py-24 bg-gradient-brand text-white overflow-hidden">
           {/* Lupa ao fundo */}
           <div
-            className="absolute -right-20 -bottom-20 w-96 h-96 opacity-10 pointer-events-none select-none"
+            className="absolute -right-20 -bottom-20 w-64 h-64 sm:w-96 sm:h-96 opacity-10 pointer-events-none select-none"
             aria-hidden="true"
           >
             <Image
@@ -413,24 +417,24 @@ export default function CertificadoDigitalPage() {
           </div>
 
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
-            <div className="max-w-3xl mb-16 space-y-4">
-              <span className="text-xs font-bold uppercase tracking-widest text-brand-sky bg-brand-navy/60 px-3 py-1 rounded border border-brand-sky/30">
+            <div className="max-w-3xl mb-10 sm:mb-16 space-y-4">
+              <span className="inline-block text-xs font-bold uppercase tracking-widest text-brand-sky bg-brand-navy/60 px-3 py-1 rounded border border-brand-sky/30">
                 Diferencial Notum
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
+              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
                 O que muda quando você emite com a Notum
               </h2>
             </div>
 
-            {/* Grid Assimétrico: Item 4 com grid-span-2 */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {/* Grid Assimétrico: 1 col mobile, 2x2 tablet, 3 cols + destaque full-width no desktop */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
               {/* Item 1 */}
               <div className="bg-brand-navy/85 rounded-xl p-6 border border-brand-sky/20 backdrop-blur-sm space-y-3">
                 <div className="w-10 h-10 rounded-lg bg-brand-sky/15 flex items-center justify-center text-brand-sky font-bold">
                   ✓
                 </div>
                 <h4 className="font-bold text-lg text-white">Atendimento Direto</h4>
-                <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                <p className="text-sm text-gray-300 leading-relaxed">
                   Você fala com quem resolve, não com um script engessado de call center.
                 </p>
               </div>
@@ -441,7 +445,7 @@ export default function CertificadoDigitalPage() {
                   ✓
                 </div>
                 <h4 className="font-bold text-lg text-white">Processo Transparente</h4>
-                <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                <p className="text-sm text-gray-300 leading-relaxed">
                   Você sabe em que etapa está, sem &quot;aguarde o retorno indefinido&quot;.
                 </p>
               </div>
@@ -452,26 +456,26 @@ export default function CertificadoDigitalPage() {
                   ✓
                 </div>
                 <h4 className="font-bold text-lg text-white">Suporte Pós-Emissão</h4>
-                <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                <p className="text-sm text-gray-300 leading-relaxed">
                   Se algo precisar de ajuste ou instalação, você não vira só mais um ticket esquecido.
                 </p>
               </div>
 
-              {/* Item 4 (Destaque Quebrando a Simetria: Span 2 no Desktop) */}
-              <div className="md:col-span-2 bg-gradient-to-r from-brand-navy to-[#182d38] rounded-xl p-6 sm:p-8 border-2 border-brand-sky/50 shadow-xl space-y-3 flex flex-col justify-between">
-                <div>
+              {/* Item 4 (Destaque Quebrando a Simetria: Full-width no Desktop sem buracos no grid) */}
+              <div className="lg:col-span-3 bg-gradient-to-r from-brand-navy to-[#182d38] rounded-xl p-6 sm:p-8 border-2 border-brand-sky/50 shadow-xl space-y-3 lg:space-y-0 flex flex-col lg:flex-row lg:items-center justify-between gap-4 lg:gap-8">
+                <div className="max-w-3xl">
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-brand-sky/20 text-brand-sky text-xs font-bold uppercase tracking-wider mb-2">
-                    <Building className="w-4 h-4" />
+                    <Building className="w-4 h-4 flex-shrink-0" />
                     <span>Solidez e Experiência</span>
                   </div>
                   <h4 className="font-bold text-xl sm:text-2xl text-white">
                     7 anos de atuação no mercado
                   </h4>
-                  <p className="text-xs sm:text-sm text-gray-200 leading-relaxed mt-2">
+                  <p className="text-sm text-gray-200 leading-relaxed mt-2">
                     Com 7 anos de atuação no ramo, escritório físico em Mesquita (RJ) e atendimento online para todo o Brasil, a Notum entrega segurança jurídica comprovada por quem conhece o mercado corporativo.
                   </p>
                 </div>
-                <div className="pt-2 text-xs font-mono text-brand-sky">
+                <div className="pt-2 lg:pt-0 text-xs font-mono text-brand-sky shrink-0">
                   CNPJ: 02.765.891/0001-00
                 </div>
               </div>
@@ -524,14 +528,14 @@ export default function CertificadoDigitalPage() {
         {/* =========================================================
             7. PERGUNTAS FREQUENTES (COLUNA ÚNICA MAX-W-3XL)
         ========================================================= */}
-        <section className="py-24 sm:py-32 bg-brand-petroleum">
+        <section className="py-16 sm:py-24 lg:py-32 bg-brand-petroleum">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-16 space-y-4">
+            <div className="text-center mb-10 sm:mb-16 space-y-4">
               <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-sky">
                 <HelpCircle className="w-4 h-4" />
                 <span>Elimine suas Dúvidas</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+              <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
                 Perguntas frequentes
               </h2>
               <p className="text-base text-gray-300">
@@ -548,17 +552,17 @@ export default function CertificadoDigitalPage() {
         ========================================================= */}
         <section
           id="final-cta-section"
-          className="relative py-24 sm:py-32 bg-gradient-brand text-white overflow-hidden"
+          className="relative py-16 sm:py-24 lg:py-32 bg-gradient-brand text-white overflow-hidden"
         >
           <NotumGeometricPattern opacity={0.15} />
 
           <div className="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-left z-10 space-y-6">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-navy/70 border border-brand-sky/40 text-brand-sky text-xs font-bold uppercase tracking-wider">
-              <Clock className="w-4 h-4" />
+              <Clock className="w-4 h-4 flex-shrink-0" />
               <span>Evite o bloqueio fiscal</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
               Não espere seu certificado vencer para agir
             </h2>
 
@@ -572,6 +576,7 @@ export default function CertificadoDigitalPage() {
                 isExternal
                 variant="primary"
                 size="xl"
+                className="w-full sm:w-auto"
                 rightIcon={<ArrowRight className="w-5 h-5" />}
               >
                 Quero emitir meu certificado agora
