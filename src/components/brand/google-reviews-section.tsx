@@ -1,7 +1,13 @@
 import React from "react";
 import { Star, ExternalLink, ShieldCheck, CheckCircle, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Reveal, StaggerGroup, StaggerItem } from "@/components/ui/motion";
+import {
+  CountUp,
+  EditorialPhoto,
+  Reveal,
+  StaggerGroup,
+  StaggerItem,
+} from "@/components/ui/motion";
 import {
   NOTUM_GOOGLE_MAPS_URL,
   NOTUM_GOOGLE_RATING,
@@ -115,31 +121,40 @@ export function GoogleReviewsSection({
   subtitle = "Veja a experiência de contadores, empresas e clientes que confiam na Notum Digital para emissão de certificados e tecnologia.",
   whatsappMessage = "Olá! Vi as avaliações 5 estrelas da Notum no Google e gostaria de atendimento.",
 }: GoogleReviewsSectionProps) {
+  const numericRating = parseFloat(NOTUM_GOOGLE_RATING.replace(",", ".")) || 5;
+  const numericReviewsCount = parseInt(NOTUM_GOOGLE_REVIEWS_COUNT, 10) || 18;
+
   return (
     <section id={id} className="relative py-20 sm:py-28 lg:py-32 bg-[#0F171C] border-b border-white/[0.08] overflow-hidden">
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10 space-y-12 sm:space-y-14">
-        {/* Cabeçalho Assimétrico + Card Resumo Google */}
+        {/* Cabeçalho Assimétrico em Cascata + Card Resumo Google */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
-          <Reveal className="lg:col-span-7 space-y-4 text-left">
-            <div className="flex items-center gap-3 font-mono-tech text-[11px] font-medium uppercase tracking-[0.22em] text-brand-sky">
-              <span>06</span>
-              <span className="w-8 h-px bg-brand-sky/45" aria-hidden="true" />
-              <GoogleGIcon className="w-3.5 h-3.5 shrink-0" />
-              <span>{badgeText}</span>
-            </div>
+          <StaggerGroup className="lg:col-span-7 space-y-4 text-left" staggerDelay={0.09}>
+            <StaggerItem>
+              <div className="flex items-center gap-3 font-mono-tech text-[11px] font-medium uppercase tracking-[0.22em] text-brand-sky">
+                <span>06</span>
+                <span className="w-8 h-px bg-brand-sky/45" aria-hidden="true" />
+                <GoogleGIcon className="w-3.5 h-3.5 shrink-0" />
+                <span>{badgeText}</span>
+              </div>
+            </StaggerItem>
 
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.9rem] font-semibold tracking-[-0.02em] text-white leading-[1.1]">
-              {title}
-            </h2>
+            <StaggerItem>
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.9rem] font-semibold tracking-[-0.02em] text-white leading-[1.1]">
+                {title}
+              </h2>
+            </StaggerItem>
 
-            <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
-              {subtitle}
-            </p>
-          </Reveal>
+            <StaggerItem>
+              <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+                {subtitle}
+              </p>
+            </StaggerItem>
+          </StaggerGroup>
 
-          {/* Resumo Verificado do Perfil Google */}
-          <Reveal delay={0.06} className="lg:col-span-5">
-            <div className="rounded-xl bg-[#152028] border border-white/[0.1] p-5 sm:p-6 shadow-[0_20px_50px_-24px_rgba(0,0,0,0.8)] space-y-5">
+          {/* Resumo Verificado do Perfil Google com CountUp em 5,0 e 18 */}
+          <Reveal delay={0.12} className="lg:col-span-5">
+            <div className="notum-card-lift rounded-xl bg-[#152028] border border-white/[0.11] hover:border-brand-sky/40 p-5 sm:p-6 shadow-[0_20px_50px_-24px_rgba(0,0,0,0.8)] space-y-5">
               <div className="flex items-start gap-3.5 text-left min-w-0">
                 <div className="w-11 h-11 rounded-lg bg-white flex items-center justify-center shadow-sm shrink-0">
                   <GoogleGIcon className="w-6 h-6" />
@@ -161,8 +176,14 @@ export function GoogleReviewsSection({
 
               <div className="pt-4 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-2.5">
-                  <span className="font-display text-3xl font-medium tabular-nums text-white leading-none">
-                    {NOTUM_GOOGLE_RATING}
+                  <span className="font-display text-3xl sm:text-4xl font-medium tabular-nums text-white leading-none">
+                    <CountUp
+                      to={numericRating}
+                      from={1}
+                      decimals={1}
+                      decimalSeparator=","
+                      duration={1.2}
+                    />
                   </span>
                   <div>
                     <div className="flex items-center gap-0.5 text-amber-400">
@@ -171,7 +192,7 @@ export function GoogleReviewsSection({
                       ))}
                     </div>
                     <span className="block text-[11px] text-slate-400 mt-0.5">
-                      ({NOTUM_GOOGLE_REVIEWS_COUNT} avaliações)
+                      (<CountUp to={numericReviewsCount} duration={1.1} /> avaliações)
                     </span>
                   </div>
                 </div>
@@ -180,7 +201,7 @@ export function GoogleReviewsSection({
                   href={NOTUM_GOOGLE_MAPS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white hover:bg-slate-100 text-[#0F171C] font-semibold text-xs transition-[transform,background-color] duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 motion-reduce:hover:translate-y-0"
+                  className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white hover:bg-slate-100 text-[#0F171C] font-semibold text-xs transition-[transform,background-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 motion-reduce:hover:translate-y-0"
                 >
                   <GoogleGIcon className="w-3.5 h-3.5 shrink-0" />
                   <span>Conferir no Google</span>
@@ -191,8 +212,8 @@ export function GoogleReviewsSection({
           </Reveal>
         </div>
 
-        {/* Grid Assimétrico Editorial de Depoimentos (Destaque 2 cols + 4 avaliações + Faixa CTA) */}
-        <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5" staggerDelay={0.06}>
+        {/* Grid Assimétrico Editorial de Depoimentos (Destaque 2 cols + 4 avaliações + Faixa Visual CTA) */}
+        <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5" staggerDelay={0.08}>
           {REAL_GOOGLE_REVIEWS.map((review) => {
             const isFeatured = Boolean(review.highlight);
             return (
@@ -201,18 +222,28 @@ export function GoogleReviewsSection({
                 className={isFeatured ? "md:col-span-2 lg:col-span-2 flex" : "flex"}
               >
                 <article
-                  className={`relative w-full flex flex-col justify-between p-6 sm:p-7 rounded-xl border transition-[border-color,background-color,transform] duration-200 ease-out hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 ${
+                  className={`notum-card-lift relative w-full flex flex-col justify-between p-6 sm:p-7 rounded-xl border overflow-hidden ${
                     isFeatured
-                      ? "bg-[#151D2B] border-brand-sky/35 hover:border-brand-sky/60 shadow-[0_24px_54px_-24px_rgba(0,0,0,0.8)]"
-                      : "bg-[#141E25]/90 border-white/[0.08] hover:border-brand-sky/35 hover:bg-[#17232B]"
+                      ? "bg-[#151D2B] border-brand-sky/35 hover:border-brand-sky/65 shadow-[0_24px_54px_-24px_rgba(0,0,0,0.8)]"
+                      : "bg-[#141E25]/90 border-white/[0.08] hover:border-brand-sky/40 hover:bg-[#17232B]"
                   }`}
                 >
+                  {/* Aspas editoriais Fraunces sutis no card em destaque */}
+                  {isFeatured && (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none select-none font-display text-[8rem] leading-none text-brand-sky/[0.07] absolute -bottom-8 right-6"
+                    >
+                      &rdquo;
+                    </span>
+                  )}
+
                   {/* Marca d'água Google */}
                   <div className="absolute top-5 right-5 opacity-25 pointer-events-none">
                     <GoogleGIcon className="w-4 h-4" />
                   </div>
 
-                  <div className="space-y-4">
+                  <div className="relative space-y-4">
                     {/* Cabeçalho do Depoimento */}
                     <div className="flex items-center gap-3.5 pr-7">
                       <div
@@ -260,7 +291,7 @@ export function GoogleReviewsSection({
                   </div>
 
                   {/* Rodapé do Card */}
-                  <div className="pt-4 mt-5 border-t border-white/[0.07] flex items-center justify-between gap-2 flex-wrap text-xs text-slate-400">
+                  <div className="relative pt-4 mt-5 border-t border-white/[0.07] flex items-center justify-between gap-2 flex-wrap text-xs text-slate-400">
                     <span className="flex items-center gap-1.5 text-brand-sky font-mono-tech text-[11px]">
                       <ShieldCheck className="w-3.5 h-3.5 shrink-0" /> Avaliação 5 Estrelas
                     </span>
@@ -271,10 +302,23 @@ export function GoogleReviewsSection({
             );
           })}
 
-          {/* Faixa CTA Editorial fechando o grid sem buracos */}
+          {/* Faixa CTA Editorial com Fotografia de Parceria e Confiança */}
           <StaggerItem className="md:col-span-2 lg:col-span-3 flex">
-            <div className="w-full flex flex-col lg:flex-row lg:items-center justify-between gap-6 p-6 sm:p-8 rounded-xl bg-[#131B26] border border-brand-sky/25">
-              <div className="flex items-start gap-4 max-w-2xl">
+            <div className="notum-card-lift w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-center p-5 sm:p-7 rounded-xl bg-[#131B26] border border-brand-sky/25 hover:border-brand-sky/50">
+              {/* Fotografia Editorial de Parceria */}
+              <div className="lg:col-span-3">
+                <EditorialPhoto
+                  src="/images/parceria-confianca.jpg"
+                  alt="Aperto de mãos corporativo simbolizando relacionamento de confiança e parceria duradoura"
+                  aspectClassName="aspect-[16/10] lg:aspect-[4/3]"
+                  sizes="(max-width: 1024px) 100vw, 280px"
+                  parallaxOffset={12}
+                  showCorners={false}
+                  delay={0.08}
+                />
+              </div>
+
+              <div className="lg:col-span-5 flex items-start gap-4">
                 <div className="w-10 h-10 rounded-lg bg-brand-sky/12 border border-brand-sky/30 flex items-center justify-center text-brand-sky shrink-0 mt-0.5">
                   <Star className="w-4 h-4 fill-brand-sky text-brand-sky" />
                 </div>
@@ -288,13 +332,13 @@ export function GoogleReviewsSection({
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center gap-3 shrink-0">
+              <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3 shrink-0">
                 <Button
                   href={getWhatsAppLink(whatsappMessage)}
                   isExternal
                   variant="primary"
                   size="md"
-                  className="justify-center whitespace-nowrap"
+                  className="justify-center whitespace-nowrap w-full sm:w-auto"
                   leftIcon={<MessageSquare className="w-4 h-4 text-[#0C161B]" />}
                 >
                   Falar com a Notum
@@ -303,7 +347,7 @@ export function GoogleReviewsSection({
                   href={NOTUM_GOOGLE_MAPS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 text-xs text-slate-300 hover:text-brand-sky transition-colors min-h-[44px] lg:min-h-[40px] px-3 text-center whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 text-xs text-slate-300 hover:text-brand-sky transition-colors min-h-[44px] lg:min-h-[38px] px-3 text-center whitespace-nowrap"
                 >
                   <span>Ver todas as avaliações no perfil do Google</span>
                   <ExternalLink className="w-3.5 h-3.5 shrink-0" />
@@ -314,7 +358,7 @@ export function GoogleReviewsSection({
         </StaggerGroup>
 
         {/* Rodapé da Seção com Microcopys de Confiança */}
-        <Reveal delay={0.05} y={12}>
+        <Reveal delay={0.08} y={14}>
           <div className="pt-5 flex flex-wrap items-center justify-center gap-y-3 gap-x-6 sm:gap-x-10 text-xs text-slate-400 border-t border-white/[0.08]">
             <div className="flex items-center gap-2">
               <CheckCircle className="w-3.5 h-3.5 text-brand-sky shrink-0" />

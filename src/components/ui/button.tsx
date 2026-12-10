@@ -30,7 +30,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const baseStyles =
-      "relative inline-flex items-center justify-center text-center max-w-full font-semibold tracking-[0.01em] transition-[transform,box-shadow,background-color,border-color,color] duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky focus-visible:ring-offset-2 focus-visible:ring-offset-brand-petroleum disabled:pointer-events-none disabled:opacity-50 select-none group";
+      "relative overflow-hidden inline-flex items-center justify-center text-center max-w-full font-semibold tracking-[0.01em] transition-[transform,box-shadow,background-color,border-color,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[2px] active:translate-y-0 active:scale-[0.985] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky focus-visible:ring-offset-2 focus-visible:ring-offset-brand-petroleum disabled:pointer-events-none disabled:opacity-50 select-none group";
 
     const sizeStyles = {
       sm: "text-xs px-4 py-2 min-h-[44px] lg:min-h-[38px] rounded-lg gap-1.5",
@@ -41,16 +41,24 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     const variantStyles = {
       primary:
-        "bg-brand-sky text-[#0C161B] hover:bg-[#9CE0FA] active:bg-[#73BAD7] border border-[#C7EEFD]/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_12px_28px_-10px_rgba(135,206,235,0.45)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_16px_34px_-10px_rgba(135,206,235,0.6)]",
+        "bg-brand-sky text-[#0C161B] hover:bg-[#9CE0FA] active:bg-[#73BAD7] border border-[#C7EEFD]/65 shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_12px_28px_-10px_rgba(135,206,235,0.45)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_18px_38px_-10px_rgba(135,206,235,0.65)]",
       secondary:
-        "bg-[#162229]/90 text-white border border-white/[0.14] hover:border-brand-sky/55 hover:bg-[#1C2C35] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_10px_24px_-14px_rgba(0,0,0,0.65)] active:bg-[#131E24]",
+        "bg-[#162229]/90 text-white border border-white/[0.14] hover:border-brand-sky/60 hover:bg-[#1C2C35] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_10px_24px_-14px_rgba(0,0,0,0.65)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_16px_32px_-14px_rgba(135,206,235,0.22)] active:bg-[#131E24]",
       outline:
-        "bg-transparent text-brand-sky border border-brand-sky/55 hover:border-brand-sky hover:bg-brand-sky/10 hover:shadow-[0_10px_24px_-12px_rgba(135,206,235,0.3)] active:bg-brand-sky/15",
+        "bg-transparent text-brand-sky border border-brand-sky/55 hover:border-brand-sky hover:bg-brand-sky/12 hover:shadow-[0_14px_28px_-12px_rgba(135,206,235,0.35)] active:bg-brand-sky/15",
       navy:
-        "bg-[#15172E] text-white border border-brand-sky/30 hover:border-brand-sky/65 hover:bg-[#1C1F3E] shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_12px_26px_-14px_rgba(0,0,0,0.7)]",
+        "bg-[#15172E] text-white border border-brand-sky/30 hover:border-brand-sky/70 hover:bg-[#1C1F3E] shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_14px_30px_-14px_rgba(0,0,0,0.75)]",
       ghost:
         "bg-transparent text-slate-300 hover:text-white hover:bg-white/[0.06] hover:translate-y-0",
     };
+
+    const sheenSpan =
+      variant !== "ghost" ? (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full motion-reduce:hidden"
+        />
+      ) : null;
 
     const combinedClassName = cn(
       baseStyles,
@@ -67,10 +75,15 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           rel={isExternal ? "noopener noreferrer" : rel}
           className={combinedClassName}
         >
-          {leftIcon && <span className="flex-shrink-0">{leftIcon}</span>}
-          <span>{children}</span>
+          {sheenSpan}
+          {leftIcon && (
+            <span className="relative z-10 flex-shrink-0 transition-transform duration-200 ease-out group-hover:scale-105 motion-reduce:group-hover:scale-100">
+              {leftIcon}
+            </span>
+          )}
+          <span className="relative z-10">{children}</span>
           {rightIcon && (
-            <span className="flex-shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0">
+            <span className="relative z-10 flex-shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0">
               {rightIcon}
             </span>
           )}
@@ -80,10 +93,15 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     return (
       <button ref={ref} className={combinedClassName} {...props}>
-        {leftIcon && <span className="flex-shrink-0">{leftIcon}</span>}
-        <span>{children}</span>
+        {sheenSpan}
+        {leftIcon && (
+          <span className="relative z-10 flex-shrink-0 transition-transform duration-200 ease-out group-hover:scale-105 motion-reduce:group-hover:scale-100">
+            {leftIcon}
+          </span>
+        )}
+        <span className="relative z-10">{children}</span>
         {rightIcon && (
-          <span className="flex-shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0">
+          <span className="relative z-10 flex-shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0">
             {rightIcon}
           </span>
         )}

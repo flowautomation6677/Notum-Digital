@@ -11,7 +11,14 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Reveal, StaggerGroup, StaggerItem } from "@/components/ui/motion";
+import {
+  EditorialPhoto,
+  ParallaxLayer,
+  Reveal,
+  SectionDividerReveal,
+  StaggerGroup,
+  StaggerItem,
+} from "@/components/ui/motion";
 import { cn, getWhatsAppLink } from "@/lib/utils";
 
 export interface DeliveryAttendanceSectionProps {
@@ -58,79 +65,115 @@ export function DeliveryAttendanceSection({
       )}
     >
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10 space-y-12 sm:space-y-16">
-        {/* Bloco Principal: Copy Delivery + Ficha Destaque Videoconferência Única */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          <Reveal className="lg:col-span-7 space-y-5 text-left">
-            <div className="flex items-center gap-3 font-mono-tech text-[11px] font-medium uppercase tracking-[0.22em] text-brand-sky">
-              <span>03</span>
-              <span className="w-8 h-px bg-brand-sky/45" aria-hidden="true" />
-              <Truck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>Atendimento Delivery</span>
-            </div>
+        {/* Bloco Principal: Copy Delivery + Composição Fotográfica & Ficha Videoconferência Única */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Coluna Esquerda: Texto em Cascata + Foto Editorial de Atendimento */}
+          <div className="lg:col-span-7 space-y-8 text-left">
+            <StaggerGroup className="space-y-5" staggerDelay={0.09} delayChildren={0.04}>
+              <StaggerItem>
+                <div className="flex items-center gap-3 font-mono-tech text-[11px] font-medium uppercase tracking-[0.22em] text-brand-sky">
+                  <span>03</span>
+                  <span className="w-8 h-px bg-brand-sky/45" aria-hidden="true" />
+                  <Truck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Atendimento Delivery</span>
+                </div>
+              </StaggerItem>
 
-            <h2
-              id={headingId}
-              className="font-display text-3xl sm:text-4xl lg:text-[2.85rem] font-semibold tracking-[-0.02em] text-white leading-[1.12]"
-            >
-              A Notum vai até você, sem precisar ir até a loja ou escritório
-            </h2>
+              <StaggerItem>
+                <h2
+                  id={headingId}
+                  className="font-display text-3xl sm:text-4xl lg:text-[2.85rem] font-semibold tracking-[-0.02em] text-white leading-[1.12]"
+                >
+                  A Notum vai até você, sem precisar ir até a loja ou escritório
+                </h2>
+              </StaggerItem>
 
-            <p className="text-base sm:text-lg text-brand-sky/95 font-normal leading-relaxed max-w-2xl">
-              Um diferencial pensado para quem não tem tempo a perder: levamos o atendimento até o seu endereço, com a mesma segurança jurídica e agilidade da emissão presencial.
-            </p>
-
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
-              Seja na sua empresa, no seu escritório ou em casa, você resolve a emissão do seu certificado digital sem sair do lugar. Nada de enfrentar trânsito, filas ou interromper o expediente para cumprir burocracia.
-            </p>
-          </Reveal>
-
-          {/* Painel Técnico: Videoconferência feita uma única vez */}
-          <Reveal delay={0.08} className="lg:col-span-5">
-            <div className="relative overflow-hidden rounded-xl bg-[#152129] border border-white/[0.1] border-l-2 border-l-brand-sky p-6 sm:p-8 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.8)] space-y-5">
-              <div className="flex items-center gap-2.5 font-mono-tech text-[11px] font-medium uppercase tracking-[0.18em] text-brand-sky">
-                <Video className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>Videoconferência única</span>
-              </div>
-
-              <div className="space-y-2.5">
-                <h3 className="font-display text-xl sm:text-2xl font-medium tracking-[-0.015em] text-white leading-snug">
-                  Videoconferência feita uma única vez
-                </h3>
-                <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
-                  A validação por videoconferência precisa ser feita apenas uma vez. Após a renovação do seu certificado, você não precisa realizar a videoconferência novamente — menos etapas e muito mais praticidade no dia a dia.
+              <StaggerItem>
+                <p className="text-base sm:text-lg text-brand-sky/95 font-normal leading-relaxed max-w-2xl">
+                  Um diferencial pensado para quem não tem tempo a perder: levamos o atendimento até o seu endereço, com a mesma segurança jurídica e agilidade da emissão presencial.
                 </p>
-              </div>
+              </StaggerItem>
 
-              <ul className="space-y-2.5 pt-4 border-t border-white/[0.08] text-sm text-slate-200">
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-brand-sky shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>Validação por vídeo realizada somente uma vez</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-brand-sky shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>Após a renovação, sem necessidade de repetir a videoconferência</span>
-                </li>
-              </ul>
-            </div>
-          </Reveal>
+              <StaggerItem>
+                <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+                  Seja na sua empresa, no seu escritório ou em casa, você resolve a emissão do seu certificado digital sem sair do lugar. Nada de enfrentar trânsito, filas ou interromper o expediente para cumprir burocracia.
+                </p>
+              </StaggerItem>
+            </StaggerGroup>
+
+            {/* Fotografia Editorial com Revelação em Cortina e Parallax */}
+            <EditorialPhoto
+              src="/images/atendimento-delivery.jpg"
+              alt="Atendimento corporativo presencial em mesa de trabalho com anotações e consultoria"
+              aspectClassName="aspect-[16/9]"
+              sizes="(max-width: 1024px) 100vw, 680px"
+              parallaxOffset={20}
+              showBrandMark
+              delay={0.12}
+            />
+          </div>
+
+          {/* Coluna Direita: Fotografia de Validação Remota + Painel Técnico Videoconferência Única */}
+          <div className="lg:col-span-5 space-y-5">
+            <EditorialPhoto
+              src="/images/videoconferencia-suporte.jpg"
+              alt="Mãos digitando em notebook durante atendimento e validação digital"
+              aspectClassName="aspect-[16/10]"
+              sizes="(max-width: 1024px) 100vw, 480px"
+              parallaxOffset={18}
+              direction="left"
+              delay={0.08}
+            />
+
+            <Reveal delay={0.14} y={24}>
+              <div className="notum-card-lift relative overflow-hidden rounded-xl bg-[#152129] border border-white/[0.1] border-l-2 border-l-brand-sky p-6 sm:p-7 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.8)] space-y-5 hover:border-brand-sky/45">
+                <div className="flex items-center gap-2.5 font-mono-tech text-[11px] font-medium uppercase tracking-[0.18em] text-brand-sky">
+                  <Video className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Videoconferência única</span>
+                </div>
+
+                <div className="space-y-2.5">
+                  <h3 className="font-display text-xl sm:text-2xl font-medium tracking-[-0.015em] text-white leading-snug">
+                    Videoconferência feita uma única vez
+                  </h3>
+                  <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
+                    A validação por videoconferência precisa ser feita apenas uma vez. Após a renovação do seu certificado, você não precisa realizar a videoconferência novamente — menos etapas e muito mais praticidade no dia a dia.
+                  </p>
+                </div>
+
+                <ul className="space-y-2.5 pt-4 border-t border-white/[0.08] text-sm text-slate-200">
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-brand-sky shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>Validação por vídeo realizada somente uma vez</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-brand-sky shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>Após a renovação, sem necessidade de repetir a videoconferência</span>
+                  </li>
+                </ul>
+              </div>
+            </Reveal>
+          </div>
         </div>
 
-        {/* Faixa Editorial de Benefícios (divisórias finas sem caixas repetidas) */}
+        <SectionDividerReveal />
+
+        {/* Faixa Editorial de Benefícios */}
         <StaggerGroup
-          className="grid grid-cols-1 md:grid-cols-3 border-t border-b border-white/[0.09] divide-y md:divide-y-0 md:divide-x divide-white/[0.09]"
-          staggerDelay={0.07}
+          className="grid grid-cols-1 md:grid-cols-3 border-b border-white/[0.09] divide-y md:divide-y-0 md:divide-x divide-white/[0.09]"
+          staggerDelay={0.1}
           delayChildren={0.04}
         >
           {DELIVERY_PILLARS.map((item, idx) => {
             const Icon = item.icon;
             return (
               <StaggerItem key={item.title} className="flex">
-                <div className="group w-full py-7 md:py-8 md:px-7 first:md:pl-0 last:md:pr-0 space-y-3.5 transition-colors duration-200">
+                <div className="group w-full py-7 md:py-8 md:px-7 first:md:pl-0 last:md:pr-0 space-y-3.5 transition-transform duration-300 ease-out hover:-translate-y-0.5 motion-reduce:hover:translate-y-0">
                   <div className="flex items-center justify-between">
                     <span className="font-mono-tech text-xs tracking-[0.18em] text-brand-sky/85">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
-                    <div className="w-9 h-9 rounded-lg bg-white/[0.03] border border-white/[0.1] group-hover:border-brand-sky/45 flex items-center justify-center text-brand-sky transition-colors duration-200">
+                    <div className="w-9 h-9 rounded-lg bg-white/[0.03] border border-white/[0.1] group-hover:border-brand-sky/55 group-hover:bg-brand-sky/10 flex items-center justify-center text-brand-sky transition-colors duration-200">
                       <Icon className="w-4 h-4" aria-hidden="true" />
                     </div>
                   </div>
@@ -147,14 +190,14 @@ export function DeliveryAttendanceSection({
         </StaggerGroup>
 
         {/* Faixa CTA WhatsApp */}
-        <Reveal delay={0.06} y={14}>
-          <div className="relative overflow-hidden rounded-xl bg-[#131D27] border border-brand-sky/25 p-6 sm:p-8 shadow-[0_24px_50px_-24px_rgba(0,0,0,0.75)] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-            <div
-              className="absolute -right-8 -bottom-10 w-36 h-36 opacity-[0.06] pointer-events-none select-none"
-              aria-hidden="true"
+        <Reveal delay={0.08} y={20}>
+          <div className="notum-card-lift relative overflow-hidden rounded-xl bg-[#131D27] border border-brand-sky/25 hover:border-brand-sky/50 p-6 sm:p-8 shadow-[0_24px_50px_-24px_rgba(0,0,0,0.75)] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <ParallaxLayer
+              offset={16}
+              className="absolute -right-8 -bottom-10 w-36 h-36 opacity-[0.07] pointer-events-none select-none"
             >
               <Image src="/brand/logo/simbolo.png" alt="" fill className="object-contain" />
-            </div>
+            </ParallaxLayer>
 
             <div className="relative space-y-1.5 max-w-2xl">
               <h3 className="font-display text-xl sm:text-2xl font-medium tracking-[-0.015em] text-white">

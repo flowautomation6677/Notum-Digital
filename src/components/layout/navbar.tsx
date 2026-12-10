@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X, ShieldCheck } from "lucide-react";
-import { MOTION_EASE } from "@/components/ui/motion";
+import { MOTION_EASE, ScrollProgressHairline } from "@/components/ui/motion";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -184,6 +184,9 @@ export function Navbar() {
             </motion.div>
           )}
         </AnimatePresence>
+      </div>
+      <div className="absolute inset-x-0 bottom-0 overflow-hidden">
+        <ScrollProgressHairline />
       </div>
     </header>
   );

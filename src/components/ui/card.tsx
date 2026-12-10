@@ -23,10 +23,10 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-xl p-6 sm:p-8 transition-[transform,box-shadow,border-color] duration-200 ease-out backdrop-blur-sm",
+        "rounded-xl p-6 sm:p-8 transition-[transform,box-shadow,border-color,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] backdrop-blur-sm",
         variantStyles[variant],
         glow &&
-          "hover:-translate-y-0.5 hover:border-brand-sky/45 hover:shadow-[0_20px_42px_-20px_rgba(0,0,0,0.75)] motion-reduce:hover:translate-y-0",
+          "hover:-translate-y-1 hover:border-brand-sky/50 hover:shadow-[0_24px_48px_-20px_rgba(0,0,0,0.8),0_0_0_1px_rgba(135,206,235,0.14)] motion-reduce:hover:translate-y-0",
         className
       )}
       {...props}

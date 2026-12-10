@@ -118,6 +118,23 @@ button:focus-visible {
   box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
+/* Micro-interação editorial de elevação em cards (transform-only) */
+.notum-card-lift {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms ease,
+    background-color 280ms ease,
+    box-shadow 320ms ease;
+}
+.notum-card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 26px 56px -24px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(135, 206, 235, 0.14);
+}
+@media (prefers-reduced-motion: reduce) {
+  .notum-card-lift:hover {
+    transform: none;
+  }
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
