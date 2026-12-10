@@ -4,10 +4,8 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { MessageSquare, Menu, X, ShieldCheck } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Menu, X, ShieldCheck } from "lucide-react";
 import { MOTION_EASE } from "@/components/ui/motion";
-import { getWhatsAppLink } from "@/lib/utils";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -34,11 +32,12 @@ export function Navbar() {
         <div className="flex items-center justify-between gap-2 sm:gap-4">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group min-h-[44px] shrink-0">
-            <div className="relative h-9 sm:h-10 w-36 sm:w-44 lg:w-40 xl:w-52">
+            <div className="relative h-12 w-44 sm:h-14 sm:w-52 lg:h-14 lg:w-52 xl:h-16 xl:w-60">
               <Image
-                src="/brand/logo/logo-horizontal-fundo-escuro.png"
+                src="/brand/logo/logo-horizontal-fundo-escuro-header.png"
                 alt="Notum Tecnologia - Logotipo"
                 fill
+                sizes="(max-width: 640px) 176px, (max-width: 1280px) 208px, 240px"
                 priority
                 className="object-contain object-left transition-transform duration-200 ease-out group-hover:scale-[1.02] motion-reduce:group-hover:scale-100"
               />
@@ -86,31 +85,8 @@ export function Navbar() {
             </Link>
           </nav>
 
-          {/* Desktop CTA */}
-          <div className="hidden lg:flex items-center gap-3 shrink-0">
-            <Button
-              href={getWhatsAppLink("Olá! Vim pelo site institucional da Notum e gostaria de falar com um especialista.")}
-              isExternal
-              variant="primary"
-              size="sm"
-              className="whitespace-nowrap"
-              leftIcon={<MessageSquare className="w-4 h-4" />}
-            >
-              Falar no WhatsApp
-            </Button>
-          </div>
-
           {/* Mobile Menu Button */}
-          <div className="flex lg:hidden items-center gap-2 shrink-0">
-            <Button
-              href={getWhatsAppLink("Olá! Vim pelo site institucional da Notum.")}
-              isExternal
-              variant="primary"
-              size="sm"
-              className="px-3.5 py-2 text-xs min-h-[44px] whitespace-nowrap"
-            >
-              WhatsApp
-            </Button>
+          <div className="flex lg:hidden items-center shrink-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -203,17 +179,6 @@ export function Navbar() {
                 <span>Landing: Certificado Digital</span>
                 <ShieldCheck className="w-4 h-4 shrink-0" />
               </Link>
-              <div className="pt-2">
-                <Button
-                  href={getWhatsAppLink("Olá! Vim pelo site institucional da Notum e gostaria de falar com um especialista.")}
-                  isExternal
-                  variant="primary"
-                  size="md"
-                  className="w-full justify-center"
-                >
-                  Falar com um especialista
-                </Button>
-              </div>
             </motion.div>
           )}
         </AnimatePresence>
