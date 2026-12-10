@@ -25,6 +25,7 @@ import { HeroEntrance, HeroItem, Reveal, StaggerGroup, StaggerItem } from "@/com
 import { NotumGeometricPattern, TechnicalGridOverlay } from "@/components/brand/geometric-pattern";
 import { GoogleReviewsSection } from "@/components/brand/google-reviews-section";
 import { InternationalAttendanceSection } from "@/components/brand/international-attendance-section";
+import { DeliveryAttendanceSection } from "@/components/brand/delivery-attendance-section";
 import { HeroAuthorityCard } from "@/components/brand/hero-authority-card";
 import { AboutSymbolCard } from "@/components/brand/about-symbol-card";
 import { getWhatsAppLink } from "@/lib/utils";
@@ -380,7 +381,15 @@ export default function HomePage() {
         </section>
 
         {/* =========================================================
-            4. DIFERENCIAIS (FAIXA COM GRADIENTE OFICIAL NOTUM)
+            4. ATENDIMENTO DELIVERY
+        ========================================================= */}
+        <DeliveryAttendanceSection
+          id="atendimento-delivery"
+          whatsappMessage="Olá! Vim pelo site da Notum e gostaria de agendar o Atendimento Delivery."
+        />
+
+        {/* =========================================================
+            5. DIFERENCIAIS (FAIXA COM GRADIENTE OFICIAL NOTUM)
         ========================================================= */}
         <section
           id="diferenciais"
@@ -461,7 +470,7 @@ export default function HomePage() {
         </section>
 
         {/* =========================================================
-            5. ATENDIMENTO NO EXTERIOR
+            6. ATENDIMENTO NO EXTERIOR
         ========================================================= */}
         <InternationalAttendanceSection
           id="atendimento-exterior"
@@ -469,7 +478,7 @@ export default function HomePage() {
         />
 
         {/* =========================================================
-            6. PROVA SOCIAL & AVALIAÇÕES GOOGLE 5 ESTRELAS
+            7. PROVA SOCIAL & AVALIAÇÕES GOOGLE 5 ESTRELAS
         ========================================================= */}
         <GoogleReviewsSection
           id="avaliacoes"
@@ -479,7 +488,7 @@ export default function HomePage() {
         />
 
         {/* =========================================================
-            7. PERGUNTAS FREQUENTES
+            8. PERGUNTAS FREQUENTES
         ========================================================= */}
         <section id="faq" className="py-16 sm:py-24 lg:py-32 bg-brand-petroleum">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -500,7 +509,7 @@ export default function HomePage() {
         </section>
 
         {/* =========================================================
-            8. CTA FINAL
+            9. CTA FINAL
         ========================================================= */}
         <section
           id="final-cta-section"

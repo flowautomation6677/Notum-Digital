@@ -23,8 +23,7 @@ import { WhatsAppFloating } from "@/components/ui/whatsapp-floating";
 import { HeroEntrance, HeroItem, Reveal, StaggerGroup, StaggerItem } from "@/components/ui/motion";
 import { NotumGeometricPattern, TechnicalGridOverlay } from "@/components/brand/geometric-pattern";
 import { GoogleReviewsSection } from "@/components/brand/google-reviews-section";
-import { FounderSection } from "@/components/brand/founder-section";
-import { InternationalAttendanceSection } from "@/components/brand/international-attendance-section";
+import { DeliveryAndInternationalSection } from "@/components/brand/delivery-and-international-section";
 import { getWhatsAppLink } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -524,43 +523,13 @@ export default function CertificadoDigitalPage() {
         </section>
 
         {/* =========================================================
-            5. QUEM RESPONDE PELO SEU CERTIFICADO (VINICIUS CARPES)
+            5. ATENDIMENTO DELIVERY E ATENDIMENTO NO EXTERIOR
         ========================================================= */}
-        <FounderSection
-          id="vinicius-carpes"
-          imageLayout="left"
-          eyebrow="Quem responde pelo seu certificado"
-          title="Por trás da Notum Digital: atendimento direto com quem entende e assume a responsabilidade"
-          lead="À frente da Notum Digital, Vinicius Carpes conduz uma operação pensada para resolver, sem robôs, sem fila de espera e sem empurrar o seu problema para outro setor."
-          paragraphs={[
-            "Emitir ou renovar um certificado digital quase sempre acontece em um momento de urgência: uma nota fiscal parada, um contrato aguardando assinatura ou um prazo contábil que não pode esperar. Na Notum Digital, você não fica preso a um atendimento engessado de call center. Aqui, você fala com uma equipe liderada de perto por quem domina cada etapa da validação.",
-            "Com 7 anos de atuação no ramo, escritório físico em Mesquita (RJ) e atendimento por videoconferência para todo o Brasil, a Notum une rigor técnico e clareza do início ao fim. Da conferência dos documentos ao certificado funcionando no seu sistema, o compromisso de Vinicius Carpes é direto: transparência total para manter sua empresa operando sem travas.",
-          ]}
-          quote="Certificado digital não pode ser uma dor de cabeça burocrática. Nosso papel é orientar com clareza, validar com agilidade e garantir que você saia operando com segurança."
-          highlights={[
-            {
-              label: "Liderança presente",
-              description: "Acompanhamento próximo da equipe e do padrão de qualidade em cada emissão.",
-            },
-            {
-              label: "Todo o Brasil",
-              description: "Emissão por videoconferência em todo o país ou presencial no escritório em Mesquita (RJ).",
-            },
-            {
-              label: "Suporte pós-emissão",
-              description: "Orientação objetiva na instalação e no uso, sem deixar o cliente na mão.",
-            },
-          ]}
-          ctaLabel="Falar com a equipe da Notum"
-          whatsappMessage="Olá! Vi a página de Certificado Digital da Notum Digital e gostaria de falar com a equipe do Vinicius Carpes."
-        />
-
-        {/* =========================================================
-            5.5. ATENDIMENTO NO EXTERIOR
-        ========================================================= */}
-        <InternationalAttendanceSection
-          id="atendimento-exterior"
-          whatsappMessage="Olá! Vi a página de Certificado Digital da Notum e gostaria de falar sobre o atendimento presencial no exterior."
+        <DeliveryAndInternationalSection
+          id="atendimento-delivery-exterior"
+          internationalId="atendimento-exterior"
+          deliveryWhatsappMessage="Olá! Vi a página de Certificado Digital da Notum e gostaria de agendar o Atendimento Delivery."
+          internationalWhatsappMessage="Olá! Vi a página de Certificado Digital da Notum e gostaria de falar sobre o atendimento presencial no exterior."
         />
 
         {/* =========================================================
