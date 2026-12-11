@@ -103,8 +103,8 @@ export function DeliveryAttendanceSection({
 
             {/* Fotografia Editorial com Revelação em Cortina e Parallax */}
             <EditorialPhoto
-              src="/images/atendimento-delivery.jpg"
-              alt="Atendimento corporativo presencial em mesa de trabalho com anotações e consultoria"
+              src="/images/atendimento-delivery-presencial.jpg"
+              alt="Especialista da Notum realizando validação presencial de certificado digital no escritório do cliente com notebook, leitor de cartão e token USB"
               aspectClassName="aspect-[16/9]"
               sizes="(max-width: 1024px) 100vw, 680px"
               parallaxOffset={20}
@@ -114,7 +114,7 @@ export function DeliveryAttendanceSection({
           </div>
 
           {/* Coluna Direita: Fotografia de Validação Remota + Painel Técnico Videoconferência Única */}
-          <div className="lg:col-span-5 space-y-5">
+          <div className="lg:col-span-5 flex flex-col-reverse lg:flex-col gap-5">
             <EditorialPhoto
               src="/images/videoconferencia-suporte.jpg"
               alt="Mãos digitando em notebook durante atendimento e validação digital"

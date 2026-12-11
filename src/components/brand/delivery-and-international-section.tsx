@@ -119,8 +119,8 @@ export function DeliveryAndInternationalSection({
             {/* Fotografia Editorial de Atendimento Delivery com Cortina + Parallax */}
             <div className="lg:col-span-5">
               <EditorialPhoto
-                src="/images/atendimento-delivery.jpg"
-                alt="Atendimento corporativo presencial em escritório representando o serviço delivery da Notum"
+                src="/images/atendimento-delivery-presencial.jpg"
+                alt="Especialista da Notum realizando atendimento delivery de certificado digital no escritório do cliente com notebook, token e leitor de cartão"
                 aspectClassName="aspect-[16/11]"
                 sizes="(max-width: 1024px) 100vw, 490px"
                 parallaxOffset={22}
