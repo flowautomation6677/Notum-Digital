@@ -574,7 +574,7 @@ export default function HomePage() {
             >
               {/* Diferencial 1 */}
               <StaggerItem className="flex">
-                <div className="group relative w-full py-8 md:px-6 lg:px-7 first:md:pl-0 last:lg:pr-0 space-y-3.5 transition-transform duration-300 ease-out hover:-translate-y-1 motion-reduce:hover:translate-y-0">
+                <div className="group relative w-full py-8 md:px-6 lg:px-7 md:pl-0 space-y-3.5 transition-transform duration-300 ease-out hover:-translate-y-1 motion-reduce:hover:translate-y-0">
                   <span className="block w-8 h-px bg-brand-sky/50 group-hover:w-14 group-hover:bg-brand-sky transition-all duration-300 motion-reduce:transition-none" aria-hidden="true" />
                   <div className="font-display text-3xl sm:text-4xl font-medium tabular-nums text-brand-sky leading-none">
                     01

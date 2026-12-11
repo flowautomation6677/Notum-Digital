@@ -638,7 +638,7 @@ export default function CertificadoDigitalPage() {
               >
                 {/* Item 1 */}
                 <StaggerItem className="flex">
-                  <div className="w-full py-7 md:py-8 md:px-7 first:md:pl-0 last:md:pr-0 space-y-3 transition-transform duration-300 ease-out hover:-translate-y-0.5 motion-reduce:hover:translate-y-0">
+                  <div className="w-full py-7 md:py-8 md:px-8 md:pl-0 space-y-3 transition-transform duration-300 ease-out hover:-translate-y-0.5 motion-reduce:hover:translate-y-0">
                     <div className="flex items-center justify-between">
                       <span className="font-mono-tech text-xs tracking-[0.18em] text-brand-sky">01</span>
                       <CheckCircle2 className="w-4 h-4 text-brand-sky/80" aria-hidden="true" />
@@ -652,7 +652,7 @@ export default function CertificadoDigitalPage() {
 
                 {/* Item 2 */}
                 <StaggerItem className="flex">
-                  <div className="w-full py-7 md:py-8 md:px-7 space-y-3 transition-transform duration-300 ease-out hover:-translate-y-0.5 motion-reduce:hover:translate-y-0">
+                  <div className="w-full py-7 md:py-8 md:px-8 space-y-3 transition-transform duration-300 ease-out hover:-translate-y-0.5 motion-reduce:hover:translate-y-0">
                     <div className="flex items-center justify-between">
                       <span className="font-mono-tech text-xs tracking-[0.18em] text-brand-sky">02</span>
                       <CheckCircle2 className="w-4 h-4 text-brand-sky/80" aria-hidden="true" />
@@ -666,7 +666,7 @@ export default function CertificadoDigitalPage() {
 
                 {/* Item 3 */}
                 <StaggerItem className="flex">
-                  <div className="w-full py-7 md:py-8 md:px-7 md:pr-0 space-y-3 transition-transform duration-300 ease-out hover:-translate-y-0.5 motion-reduce:hover:translate-y-0">
+                  <div className="w-full py-7 md:py-8 md:px-8 md:pr-0 space-y-3 transition-transform duration-300 ease-out hover:-translate-y-0.5 motion-reduce:hover:translate-y-0">
                     <div className="flex items-center justify-between">
                       <span className="font-mono-tech text-xs tracking-[0.18em] text-brand-sky">03</span>
                       <CheckCircle2 className="w-4 h-4 text-brand-sky/80" aria-hidden="true" />

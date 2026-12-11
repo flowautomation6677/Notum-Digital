@@ -141,7 +141,13 @@ export function DeliveryAndInternationalSection({
               const Icon = item.icon;
               return (
                 <StaggerItem key={item.title} className="flex">
-                  <div className="group w-full py-7 md:py-8 md:px-7 first:md:pl-0 last:md:pr-0 space-y-3.5 transition-transform duration-300 ease-out hover:-translate-y-0.5 motion-reduce:hover:translate-y-0">
+                  <div
+                    className={cn(
+                      "group w-full py-7 md:py-8 md:px-8 space-y-3.5 transition-transform duration-300 ease-out hover:-translate-y-0.5 motion-reduce:hover:translate-y-0",
+                      idx === 0 && "md:pl-0",
+                      idx === DELIVERY_HIGHLIGHTS.length - 1 && "md:pr-0"
+                    )}
+                  >
                     <div className="flex items-center justify-between">
                       <span className="font-mono-tech text-xs tracking-[0.18em] text-brand-sky/85">
                         {String(idx + 1).padStart(2, "0")}
