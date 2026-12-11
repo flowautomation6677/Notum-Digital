@@ -286,9 +286,11 @@ export function CurtainReveal({
   direction = "up",
   delay = 0,
   duration = 0.85,
-  amount = 0.16,
+  amount = 0.08,
 }: CurtainRevealProps) {
   const prefersReducedMotion = useReducedMotion();
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const isInView = useInView(containerRef, { once: true, amount });
 
   const hiddenClip =
     direction === "left"
@@ -297,34 +299,35 @@ export function CurtainReveal({
         ? "inset(0% 0% 0% 100%)"
         : "inset(16% 0% 0% 0%)";
 
+  const hiddenState = {
+    clipPath: hiddenClip,
+    opacity: 0.25,
+    y: direction === "up" ? 18 : 0,
+    scale: 0.985,
+  };
+
+  const visibleState = {
+    clipPath: "inset(0% 0% 0% 0%)",
+    opacity: 1,
+    y: 0,
+    scale: 1,
+  };
+
   return (
-    <motion.div
-      initial={
-        prefersReducedMotion
-          ? false
-          : {
-              clipPath: hiddenClip,
-              opacity: 0.25,
-              y: direction === "up" ? 18 : 0,
-              scale: 0.985,
-            }
-      }
-      whileInView={{
-        clipPath: "inset(0% 0% 0% 0%)",
-        opacity: 1,
-        y: 0,
-        scale: 1,
-      }}
-      viewport={{ once: true, amount }}
-      transition={{
-        duration: prefersReducedMotion ? 0 : duration,
-        delay: prefersReducedMotion ? 0 : delay,
-        ease: MOTION_EASE_CURTAIN,
-      }}
-      className={className}
-    >
-      {children}
-    </motion.div>
+    <div ref={containerRef} className={className}>
+      <motion.div
+        initial={prefersReducedMotion ? false : hiddenState}
+        animate={prefersReducedMotion || isInView ? visibleState : hiddenState}
+        transition={{
+          duration: prefersReducedMotion ? 0 : duration,
+          delay: prefersReducedMotion ? 0 : delay,
+          ease: MOTION_EASE_CURTAIN,
+        }}
+        className="relative w-full h-full"
+      >
+        {children}
+      </motion.div>
+    </div>
   );
 }
 
@@ -370,6 +373,7 @@ export function EditorialPhoto({
 }: EditorialPhotoProps) {
   const prefersReducedMotion = useReducedMotion();
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const isInView = useInView(containerRef, { once: true, amount: 0.08 });
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -389,6 +393,18 @@ export function EditorialPhoto({
         ? "inset(0% 0% 0% 100%)"
         : "inset(14% 0% 0% 0%)";
 
+  const hiddenFrameState = {
+    clipPath: hiddenClip,
+    opacity: 0.2,
+    scale: 0.985,
+  };
+
+  const visibleFrameState = {
+    clipPath: "inset(0% 0% 0% 0%)",
+    opacity: 1,
+    scale: 1,
+  };
+
   const overlayClass =
     overlayTone === "navy"
       ? "bg-gradient-to-tr from-[#0E1324]/85 via-[#18242A]/35 to-[#87CEEB]/10"
@@ -399,21 +415,8 @@ export function EditorialPhoto({
   return (
     <div ref={containerRef} className={cn("relative group", className)}>
       <motion.div
-        initial={
-          prefersReducedMotion
-            ? false
-            : {
-                clipPath: hiddenClip,
-                opacity: 0.2,
-                scale: 0.985,
-              }
-        }
-        whileInView={{
-          clipPath: "inset(0% 0% 0% 0%)",
-          opacity: 1,
-          scale: 1,
-        }}
-        viewport={{ once: true, amount: 0.14 }}
+        initial={prefersReducedMotion ? false : hiddenFrameState}
+        animate={prefersReducedMotion || isInView ? visibleFrameState : hiddenFrameState}
         transition={{
           duration: prefersReducedMotion ? 0 : 0.9,
           delay: prefersReducedMotion ? 0 : delay,
@@ -428,8 +431,7 @@ export function EditorialPhoto({
         <motion.div
           style={{ y: parallaxY }}
           initial={prefersReducedMotion ? false : { scale: 1.14 }}
-          whileInView={{ scale: 1.07 }}
-          viewport={{ once: true, amount: 0.14 }}
+          animate={prefersReducedMotion || isInView ? { scale: 1.07 } : { scale: 1.14 }}
           transition={{
             duration: prefersReducedMotion ? 0 : 1.1,
             delay: prefersReducedMotion ? 0 : delay,

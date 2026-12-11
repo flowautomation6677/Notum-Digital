@@ -55,8 +55,8 @@ export function LPFooter() {
             FAIXA SUPERIOR: CHAMADA DE CONTATO + CTA WHATSAPP
         ========================================================= */}
         <div className="pb-12 sm:pb-14 border-b border-white/[0.08] flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-10">
-          <div className="space-y-3 max-w-2xl">
-            <div className="flex items-center gap-3 font-mono-tech text-[11px] font-medium uppercase tracking-[0.22em] text-brand-sky">
+          <div className="space-y-3 max-w-2xl text-center md:text-left mx-auto lg:mx-0">
+            <div className="flex items-center justify-center md:justify-start gap-3 font-mono-tech text-[11px] font-medium uppercase tracking-[0.22em] text-brand-sky">
               <span className="w-6 h-px bg-brand-sky/60" aria-hidden="true" />
               <span>Atendimento Direto</span>
             </div>
@@ -68,7 +68,7 @@ export function LPFooter() {
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-end gap-3 shrink-0">
             <Button
               href={getWhatsAppLink("Olá! Vim pela página de Certificado Digital e gostaria de suporte.")}
               isExternal
@@ -88,15 +88,15 @@ export function LPFooter() {
         ========================================================= */}
         <div className="py-12 sm:py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 border-b border-white/[0.08]">
           {/* Coluna 1: Marca, Posicionamento e Selo de 7 Anos (4 colunas) */}
-          <div className="md:col-span-2 lg:col-span-4 space-y-5 lg:pr-4">
+          <div className="md:col-span-2 lg:col-span-4 space-y-5 lg:pr-4 flex flex-col items-center md:items-start text-center md:text-left">
             <Link href="/" className="inline-block min-h-[44px] rounded-md">
-              <div className="relative h-14 w-56 sm:h-16 sm:w-64 max-w-full">
+              <div className="relative h-28 w-40 sm:h-32 sm:w-44 md:h-28 md:w-40 max-w-full">
                 <Image
-                  src="/brand/logo/logo-principal-fundo-escuro.png"
+                  src="/brand/logo/logo-principal-fundo-escuro-footer.png"
                   alt="Notum Tecnologia e Soluções Ltda"
                   fill
-                  sizes="(max-width: 640px) 224px, 256px"
-                  className="object-contain object-left"
+                  sizes="(max-width: 640px) 160px, 176px"
+                  className="object-contain object-center md:object-left"
                 />
               </div>
             </Link>
@@ -106,7 +106,7 @@ export function LPFooter() {
             </p>
 
             {/* Selo de 7 anos de atuação */}
-            <div className="inline-flex items-center gap-3 px-4 py-2.5 rounded-lg bg-[#0F1920] border border-brand-sky/25">
+            <div className="inline-flex items-center gap-3 px-4 py-2.5 rounded-lg bg-[#0F1920] border border-brand-sky/25 text-left">
               <div className="w-8 h-8 rounded-md bg-brand-sky/12 border border-brand-sky/30 flex items-center justify-center text-brand-sky shrink-0">
                 <ShieldCheck className="w-4 h-4" aria-hidden="true" />
               </div>
@@ -122,15 +122,15 @@ export function LPFooter() {
           </div>
 
           {/* Coluna 2: Serviços (3 colunas) */}
-          <div className="lg:col-span-3 space-y-4">
+          <div className="lg:col-span-3 space-y-4 text-center md:text-left">
             <h3 className="font-mono-tech text-[11px] font-medium uppercase tracking-[0.2em] text-brand-sky">
               Serviços
             </h3>
-            <ul className="space-y-0.5 lg:space-y-2.5 text-sm">
+            <ul className="space-y-0.5 lg:space-y-2.5 text-sm flex flex-col items-center md:items-start">
               <li>
                 <a
                   href="#hero-section"
-                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-2 lg:py-0 text-slate-300 hover:text-white transition-colors"
+                  className="inline-flex items-center justify-center md:justify-start min-h-[44px] lg:min-h-0 py-2 lg:py-0 text-slate-300 hover:text-white transition-colors"
                 >
                   Certificado Digital
                 </a>
@@ -138,7 +138,7 @@ export function LPFooter() {
               <li>
                 <Link
                   href="/#servicos"
-                  className="group inline-flex items-center gap-1.5 min-h-[44px] lg:min-h-0 py-2 lg:py-0 text-slate-300 hover:text-white transition-colors"
+                  className="group inline-flex items-center justify-center md:justify-start gap-1.5 min-h-[44px] lg:min-h-0 py-2 lg:py-0 text-slate-300 hover:text-white transition-colors"
                 >
                   <span>Controle de Uso de Certificado</span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-brand-sky/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" />
@@ -147,7 +147,7 @@ export function LPFooter() {
               <li>
                 <a
                   href="#atendimento-delivery-exterior"
-                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-2 lg:py-0 text-slate-300 hover:text-white transition-colors"
+                  className="inline-flex items-center justify-center md:justify-start min-h-[44px] lg:min-h-0 py-2 lg:py-0 text-slate-300 hover:text-white transition-colors"
                 >
                   Atendimento Delivery
                 </a>
@@ -155,7 +155,7 @@ export function LPFooter() {
               <li>
                 <a
                   href="#atendimento-exterior"
-                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-2 lg:py-0 text-slate-300 hover:text-white transition-colors"
+                  className="inline-flex items-center justify-center md:justify-start min-h-[44px] lg:min-h-0 py-2 lg:py-0 text-slate-300 hover:text-white transition-colors"
                 >
                   Atendimento no Exterior
                 </a>
@@ -164,15 +164,15 @@ export function LPFooter() {
           </div>
 
           {/* Coluna 3: Navegação (2 colunas) */}
-          <div className="lg:col-span-2 space-y-4">
+          <div className="lg:col-span-2 space-y-4 text-center md:text-left">
             <h3 className="font-mono-tech text-[11px] font-medium uppercase tracking-[0.2em] text-brand-sky">
               Navegação
             </h3>
-            <ul className="space-y-0.5 lg:space-y-2.5 text-sm">
+            <ul className="space-y-0.5 lg:space-y-2.5 text-sm flex flex-col items-center md:items-start">
               <li>
                 <Link
                   href="/"
-                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-2 lg:py-0 text-slate-300 hover:text-white transition-colors"
+                  className="inline-flex items-center justify-center md:justify-start min-h-[44px] lg:min-h-0 py-2 lg:py-0 text-slate-300 hover:text-white transition-colors"
                 >
                   Início
                 </Link>
@@ -180,7 +180,7 @@ export function LPFooter() {
               <li>
                 <a
                   href="#atendimento-delivery-exterior"
-                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-2 lg:py-0 text-slate-300 hover:text-white transition-colors"
+                  className="inline-flex items-center justify-center md:justify-start min-h-[44px] lg:min-h-0 py-2 lg:py-0 text-slate-300 hover:text-white transition-colors"
                 >
                   Delivery &amp; Exterior
                 </a>
@@ -188,7 +188,7 @@ export function LPFooter() {
               <li>
                 <a
                   href="#avaliacoes"
-                  className="inline-flex items-center min-h-[44px] lg:min-h-0 py-2 lg:py-0 text-slate-300 hover:text-white transition-colors"
+                  className="inline-flex items-center justify-center md:justify-start min-h-[44px] lg:min-h-0 py-2 lg:py-0 text-slate-300 hover:text-white transition-colors"
                 >
                   Avaliações no Google
                 </a>
@@ -198,7 +198,7 @@ export function LPFooter() {
                   href={NOTUM_GOOGLE_MAPS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 min-h-[44px] lg:min-h-0 py-2 lg:py-0 text-amber-300 hover:text-amber-200 font-medium text-xs transition-colors"
+                  className="inline-flex items-center justify-center md:justify-start gap-1 min-h-[44px] lg:min-h-0 py-2 lg:py-0 text-amber-300 hover:text-amber-200 font-medium text-xs transition-colors"
                 >
                   <span>
                     ★ {NOTUM_GOOGLE_RATING} no Google ({NOTUM_GOOGLE_REVIEWS_COUNT} avaliações)
@@ -209,13 +209,13 @@ export function LPFooter() {
           </div>
 
           {/* Coluna 4: Contato (3 colunas) */}
-          <div className="lg:col-span-3 space-y-4">
+          <div className="lg:col-span-3 space-y-4 text-center md:text-left">
             <h3 className="font-mono-tech text-[11px] font-medium uppercase tracking-[0.2em] text-brand-sky">
               Contato
             </h3>
-            <ul className="space-y-1.5 lg:space-y-3.5 text-sm">
-              <li className="flex items-start gap-3 py-1 lg:py-0">
-                <MapPin className="w-4 h-4 text-brand-sky flex-shrink-0 mt-1" aria-hidden="true" />
+            <ul className="space-y-2 lg:space-y-3.5 text-sm flex flex-col items-center md:items-start">
+              <li className="flex flex-col md:flex-row items-center md:items-start gap-1.5 md:gap-3 py-1 lg:py-0 max-w-xs md:max-w-none">
+                <MapPin className="w-4 h-4 text-brand-sky flex-shrink-0 md:mt-1" aria-hidden="true" />
                 <a
                   href={NOTUM_GOOGLE_MAPS_URL}
                   target="_blank"
@@ -225,7 +225,7 @@ export function LPFooter() {
                   {NOTUM_ADDRESS}
                 </a>
               </li>
-              <li className="flex items-center gap-3">
+              <li className="flex items-center justify-center md:justify-start gap-2.5 md:gap-3">
                 <Phone className="w-4 h-4 text-brand-sky flex-shrink-0" aria-hidden="true" />
                 <a
                   href={getWhatsAppLink("Olá! Vim pela página de Certificado Digital e gostaria de suporte.")}
@@ -236,7 +236,7 @@ export function LPFooter() {
                   {NOTUM_PHONE_DISPLAY} (WhatsApp)
                 </a>
               </li>
-              <li className="flex items-center gap-3">
+              <li className="flex items-center justify-center md:justify-start gap-2.5 md:gap-3">
                 <Mail className="w-4 h-4 text-brand-sky flex-shrink-0" aria-hidden="true" />
                 <a
                   href="mailto:contato@notumtecnologia.com.br"
@@ -248,7 +248,7 @@ export function LPFooter() {
             </ul>
 
             {/* Redes Sociais */}
-            <div className="pt-2 flex flex-wrap items-center gap-2.5">
+            <div className="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-2.5">
               <a
                 href={NOTUM_INSTAGRAM_URL}
                 target="_blank"
@@ -274,8 +274,8 @@ export function LPFooter() {
         {/* =========================================================
             BARRA INFERIOR: CNPJ, ENDEREÇO, DIREITOS E VOLTAR AO TOPO
         ========================================================= */}
-        <div className="pt-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5 text-xs text-slate-400">
-          <div className="space-y-1.5 text-left">
+        <div className="pt-8 flex flex-col items-center md:items-start lg:flex-row lg:items-center justify-between gap-5 text-xs text-slate-400">
+          <div className="space-y-1.5 text-center md:text-left">
             <p className="text-slate-300">
               © 2026 Notum Tecnologia e Soluções Ltda ·{" "}
               <span className="font-mono-tech text-slate-200">CNPJ {NOTUM_CNPJ}</span>. Todos os direitos reservados.
@@ -287,7 +287,7 @@ export function LPFooter() {
 
           <a
             href="#top"
-            className="group inline-flex items-center justify-center sm:justify-start gap-2 self-start lg:self-auto min-h-[44px] lg:min-h-[38px] px-4 py-2 rounded-lg border border-white/[0.1] bg-white/[0.02] hover:border-brand-sky/45 hover:bg-brand-sky/[0.08] font-mono-tech text-[11px] uppercase tracking-[0.14em] text-slate-300 hover:text-brand-sky transition-colors shrink-0"
+            className="group inline-flex items-center justify-center gap-2 self-center md:self-start lg:self-auto min-h-[44px] lg:min-h-[38px] px-4 py-2 rounded-lg border border-white/[0.1] bg-white/[0.02] hover:border-brand-sky/45 hover:bg-brand-sky/[0.08] font-mono-tech text-[11px] uppercase tracking-[0.14em] text-slate-300 hover:text-brand-sky transition-colors shrink-0"
           >
             <span>Voltar ao topo</span>
             <ArrowUp className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 motion-reduce:group-hover:translate-y-0" aria-hidden="true" />

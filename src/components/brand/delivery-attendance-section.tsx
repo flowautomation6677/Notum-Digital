@@ -66,9 +66,9 @@ export function DeliveryAttendanceSection({
     >
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10 space-y-12 sm:space-y-16">
         {/* Bloco Principal: Copy Delivery + Composição Fotográfica & Ficha Videoconferência Única */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
           {/* Coluna Esquerda: Texto em Cascata + Foto Editorial de Atendimento */}
-          <div className="lg:col-span-7 space-y-8 text-left">
+          <div className="lg:col-span-7 space-y-6 lg:space-y-8 text-left">
             <StaggerGroup className="space-y-5" staggerDelay={0.09} delayChildren={0.04}>
               <StaggerItem>
                 <div className="flex items-center gap-3 font-mono-tech text-[11px] font-medium uppercase tracking-[0.22em] text-brand-sky">
@@ -137,7 +137,7 @@ export function DeliveryAttendanceSection({
                     Videoconferência feita uma única vez
                   </h3>
                   <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
-                    A validação por videoconferência precisa ser feita apenas uma vez. Após a renovação do seu certificado, você não precisa realizar a videoconferência novamente — menos etapas e muito mais praticidade no dia a dia.
+                    A validação por videoconferência precisa ser feita apenas uma vez. Após a renovação do seu certificado, você não precisa realizar a videoconferência novamente, com menos etapas e muito mais praticidade no dia a dia.
                   </p>
                 </div>
 
